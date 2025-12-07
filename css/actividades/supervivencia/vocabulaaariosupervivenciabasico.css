@@ -1,0 +1,111 @@
+/* ============================================
+   CSS ADICIONAL PARA JUEGO DE VOCABULARIO
+   (Agrega esto a tu CSS existente)
+   ============================================ */
+
+/* Panel de información del juego de vocabulario */
+#vocab-game-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.vocab-game-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.vocab-info-item {
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.vocab-info-label {
+    display: block;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.vocab-info-value {
+    display: block;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Contenedor de preguntas */
+#vocab-questions {
+    margin: 15px 0;
+}
+
+#vocab-questions p {
+    margin: 12px 0;
+    font-size: 1.05rem;
+}
+
+/* Botón de reintentar */
+.retry-btn {
+    margin-top: 10px;
+    padding: 10px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+    margin-right: 10px;
+}
+
+.retry-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+.retry-btn:active {
+    transform: translateY(0);
+}
+
+/* Estilo para resultado info */
+.result.info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Responsive para panel de vocabulario */
+@media (max-width: 600px) {
+    .vocab-game-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .vocab-info-value {
+        font-size: 1.2em;
+    }
+    
+    .retry-btn {
+        padding: 10px 20px;
+        font-size: 0.95em;
+        margin: 5px;
+        display: block;
+        width: 100%;
+    }
+    
+    .next-round-btn {
+        margin: 5px;
+        display: block;
+        width: 100%;
+    }
+}

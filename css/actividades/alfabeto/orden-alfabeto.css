@@ -1,0 +1,42 @@
+/* Reset básico */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+body { background: linear-gradient(to right, #667eea, #764ba2); min-height:100vh; display:flex; justify-content:center; align-items:flex-start; padding:2rem; color:#333; }
+
+
+
+.game-container { background:#fff; border-radius:2rem; padding:2rem; width:100%; max-width:650px; box-shadow:0 10px 25px rgba(0,0,0,0.25); }
+
+header h1 { text-align:center; margin-bottom:0.25rem; }
+header p { text-align:center; font-weight:bold; margin-bottom:1rem; }
+
+.score-time { display:flex; justify-content:flex-end; font-weight:bold; margin-bottom:0.5rem; }
+.progress-bar { background:#eee; border-radius:1rem; height:12px; overflow:hidden; margin-bottom:1rem; }
+.progress { height:100%; background: linear-gradient(to right,#667eea,#764ba2); width:0%; transition:width 0.3s; }
+
+main p { text-align:center; margin-bottom:0.5rem; }
+.hint-container { text-align:center; margin-bottom:1rem; }
+#hintBtn { background:#ffb347; color:#fff; border:none; border-radius:1rem; padding:0.5rem 1rem; cursor:pointer; font-weight:bold; margin-bottom:0.5rem; transition:0.2s; }
+#hintBtn:hover { transform:scale(1.05); }
+#hintText { color:#ff7e5f; font-weight:bold; margin-top:0.5rem; }
+
+.answer-container, .letters-container { margin-bottom:1rem; }
+.drop-zone, .letters { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; padding:1rem; min-height:60px; border:2px dashed #ccc; border-radius:1rem; background:#f9f9f9; }
+
+.letter { width:50px; height:50px; background:#667eea; color:#fff; display:flex; justify-content:center; align-items:center; border-radius:0.5rem; font-weight:bold; cursor:grab; user-select:none; transition:transform 0.2s; font-size:1.2rem; }
+.letter:active { transform:scale(1.2); }
+
+.buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+button { padding:0.75rem 1.5rem; font-size:1rem; border:none; border-radius:1rem; font-weight:bold; cursor:pointer; transition:transform 0.2s, box-shadow 0.2s; }
+#checkBtn { background:#764ba2; color:#fff; }
+#checkBtn:hover { transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+#nextBtn { background:#28a745; color:#fff; display:inline-block; }
+#nextBtn:hover { transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+#backBtn { background:#dc3545; color:#fff; }
+#backBtn:hover { transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+
+#result { margin-top:1rem; font-weight:bold; font-size:1.2rem; text-align:center; }
+
+@media(max-width:500px){
+    .letter { width:40px; height:40px; font-size:1rem; }
+    button { font-size:0.9rem; padding:0.5rem 1rem; }
+}

@@ -1,0 +1,241 @@
+
+
+        .playing {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .audio-indicator {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background: #f39c12;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .letter-card.playing .audio-indicator {
+            opacity: 1;
+            animation: blink 0.6s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+
+/* Guía de Pronunciación del Alfabeto Turco */
+.turkish-alphabet-container {
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-title {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 1.5em;
+    font-weight: 600;
+    margin: 0 0 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #3498db;
+    position: relative;
+}
+
+.main-title::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #e74c3c, #3498db);
+    border-radius: 2px;
+}
+
+.turkish-alphabet-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+}
+
+.turkish-alphabet-container li {
+    background: #ffffffeb;
+    padding: 7px 12px;
+    margin: 0;
+    margin-top: 5px;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    line-height: 1.5;
+    font-size: 20px;
+    color: #2c3e50;
+}
+
+.turkish-alphabet-container li:hover {
+    transform: translateX(5px);
+    border-left-color: #e74c3c;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    background: #fdfdfd;
+}
+
+/* Letras especiales con colores distintos */
+.turkish-alphabet-container li:nth-child(4n+1) {
+    border-left-color: #3498db;
+}
+
+.turkish-alphabet-container li:nth-child(4n+2) {
+    border-left-color: #e74c3c;
+}
+
+.turkish-alphabet-container li:nth-child(4n+3) {
+    border-left-color: #27ae60;
+}
+
+.turkish-alphabet-container li:nth-child(4n) {
+    border-left-color: #f39c12;
+}
+
+.turkish-alphabet-container li strong {
+    display: inline-block;
+    min-width: 25px;
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+.turkish-alphabet-container li em {
+    color: #7f8c8d;
+    font-style: italic;
+    font-weight: 500;
+    background: rgba(52, 152, 219, 0.1);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* Destacar letras especiales turcas */
+.turkish-alphabet-container li:nth-child(4),  /* Ç */
+.turkish-alphabet-container li:nth-child(9),  /* Ğ */
+.turkish-alphabet-container li:nth-child(11), /* I */
+.turkish-alphabet-container li:nth-child(12), /* İ */
+.turkish-alphabet-container li:nth-child(19), /* Ö */
+.turkish-alphabet-container li:nth-child(23), /* Ş */
+.turkish-alphabet-container li:nth-child(26)  /* Ü */ {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+    border-left-width: 5px;
+    position: relative;
+}
+
+.turkish-alphabet-container li:nth-child(4):before,
+.turkish-alphabet-container li:nth-child(9):before,
+.turkish-alphabet-container li:nth-child(11):before,
+.turkish-alphabet-container li:nth-child(12):before,
+.turkish-alphabet-container li:nth-child(19):before,
+.turkish-alphabet-container li:nth-child(23):before,
+.turkish-alphabet-container li:nth-child(26):before {
+    content: '★';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #e74c3c;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .turkish-alphabet-container {
+        margin: 10px;
+        padding: 20px 15px;
+    }
+    
+    .turkish-alphabet-container ul {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .main-title {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+    }
+    
+    .turkish-alphabet-container li {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .turkish-alphabet-container {
+        padding: 15px 10px;
+    }
+    
+    .main-title {
+        font-size: 1.2em;
+    }
+    
+    .turkish-alphabet-container li {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    .turkish-alphabet-container li strong {
+        font-size: 14px;
+        min-width: 20px;
+    }
+}
+
+/* Animación suave al cargar */
+.turkish-alphabet-container {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto de carga secuencial de los elementos */
+.turkish-alphabet-container li {
+    animation: slideInLeft 0.4s ease-out;
+    animation-fill-mode: both;
+}
+
+.turkish-alphabet-container li:nth-child(1) { animation-delay: 0.1s; }
+.turkish-alphabet-container li:nth-child(2) { animation-delay: 0.15s; }
+.turkish-alphabet-container li:nth-child(3) { animation-delay: 0.2s; }
+.turkish-alphabet-container li:nth-child(4) { animation-delay: 0.25s; }
+.turkish-alphabet-container li:nth-child(5) { animation-delay: 0.3s; }
+
+
+/* Foco mejorado para accesibilidad */
+.turkish-alphabet-container li:focus-within {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}

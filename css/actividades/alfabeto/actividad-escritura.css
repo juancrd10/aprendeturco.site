@@ -1,0 +1,135 @@
+* { margin:0; 
+    padding:0;
+    box-sizing:border-box; 
+    font-family:'Inter', sans-serif; }
+
+body { background: linear-gradient(to right,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:2rem;
+    color:#333; 
+}
+
+.game-container { background:#fff; 
+    border-radius:2rem; 
+    padding:2rem; 
+    width:100%; 
+    max-width:600px; 
+    box-shadow:0 10px 25px rgba(0,0,0,0.25); 
+}
+
+header h1 { text-align:center; 
+    margin-bottom:0.25rem; 
+}
+
+header p { text-align:center; 
+    font-weight:bold; 
+    margin-bottom:1rem; 
+}
+
+.score-time { display:flex; 
+    justify-content:flex-end; 
+    font-weight:bold; 
+    margin-bottom:1rem; 
+}
+
+.instructions p { text-align:center; 
+    margin-bottom:1rem; 
+    font-weight:bold; 
+}
+
+.letter-container { text-align:center; 
+    margin-bottom:1.5rem; 
+}
+
+
+#playSoundBtn { font-size:1.5rem; 
+    padding:0.5rem 1rem; 
+    border:none; 
+    border-radius:1rem; 
+    background:#ffb347; 
+    color:#fff; 
+    cursor:pointer; 
+    transition:0.2s; 
+}
+
+#playSoundBtn:hover { 
+    transform:scale(1.05); 
+}
+
+.current-letter {
+    font-size:3rem; 
+    font-weight:bold; 
+    margin-top:1rem; color:#764ba2; 
+}
+
+.input-container {
+    display:flex; 
+    justify-content:center; 
+    gap:0.5rem; 
+    margin-bottom:1rem;
+}
+
+#letterInput {
+    padding:0.5rem 1rem; 
+    font-size:1.5rem; 
+    border-radius:0.5rem; 
+    border:2px solid #764ba2; 
+    text-align:center; 
+    width:80px; 
+}
+#submitBtn { 
+    padding:0.5rem 1rem; 
+    font-size:1rem; 
+    border:none; 
+    border-radius:0.5rem; 
+    background:#28a745; 
+    color:#fff; 
+    cursor:pointer; 
+    transition:0.2s; 
+}
+
+#submitBtn:hover { 
+    transform:scale(1.05); 
+}
+
+#result { 
+    text-align:center; 
+    font-weight:bold; 
+    font-size:1.2rem;
+    margin-bottom:1rem; 
+}
+
+.buttons {
+    display:flex; 
+    gap:1rem; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    margin-top:1rem; 
+}
+
+#nextBtn { 
+    background:#28a745; 
+    color:#fff; 
+    border-radius:0.5rem; 
+    font-weight:bold; 
+}
+
+#backBtn { 
+    background:#dc3545; 
+    color:#fff; 
+    padding:0.5rem 1rem; 
+    border-radius:0.5rem; 
+    font-weight:bold;
+}
+
+button:hover {
+    transform:scale(1.05); 
+}
+
+@media(max-width:480px){
+    .current-letter { font-size:2.5rem; }
+    #letterInput { width:60px; font-size:1.2rem; }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura De Frases En Turco</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">
+                <img src="img/lunalogo.png" alt="Luna Logo" class="nav-logo" onerror="this.style.display='none'"> 
+                Aprende Turco
+            </h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Página Principal</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- Contenido Principal -->
+<main>
+    <section id="estructuras" class="topic-section">
+    <h2>📝 Estructura de Frases</h2>
+
+    <h3>Formación de Frases Simples</h3>
+    <p>El turco sigue generalmente el orden: <strong>Sujeto - Objeto - Verbo (SOV)</strong></p>
+    
+    <div class="structure-examples">
+        <div class="example-item">
+            <strong>Ben bir kitap okuyorum</strong><br>
+            Ben (yo) + bir(un) + kitap (libro) + okuyorum (leo)<br>
+            = "Yo leo un libro"
+        </div>
+        <div class="example-item">
+            <strong>Sen su içiyorsun</strong><br>
+            Sen (tú) + su (agua) + içiyorsun (bebes)<br>
+            = "Tú bebes agua"
+        </div>
+        <div class="example-item">
+            <strong>O yemek yiyor</strong><br>
+            O (él/ella) + yemek (comida) + yiyor (come)<br>
+            = "Él/Ella come"
+        </div>
+    </div>
+
+
+    <h2>Preguntas Básicas en Turco</h2>
+
+
+
+            <h4>Ne? - ¿Qué?</h4>
+            <p>Se usa para preguntar sobre cosas o acciones.</p>
+            <ul class="example-item">
+                <li>Bu <span class="resaltado">ne</span>? - ¿Qué es esto?</li>
+                <li>Sen <span class="resaltado">ne</span> yapıyorsun? - ¿Qué estás haciendo?</li>
+            </ul>
+
+
+            <h4>Kim? - ¿Quién?</h4>
+            <p>Se usa para preguntar sobre personas.</p>
+            <ul class="example-item">
+                <li>O <span class="resaltado">kim</span>? - ¿Quién es él/ella?</li>
+                <li><span class="resaltado">Kim</span> geldi? - ¿Quién vino?</li>
+            </ul>
+
+
+
+            <h4>Nerede? - ¿Dónde?</h4>
+            <p>Se usa para preguntar por lugares.</p>
+            <ul class="example-item">
+                <li>Kütüphane <span class="resaltado">nerede</span>? - ¿Dónde está la biblioteca?</li>
+                <li>Sen <span class="resaltado">nerede</span> yaşıyorsun? - ¿Dónde vives?</li>
+            </ul>
+
+
+
+            <h4>Nasıl? - ¿Cómo?</h4>
+            <p>Se usa para preguntar por la manera o estado de algo.</p>
+            <ul class="example-item">
+                <li>Bu yemek <span class="resaltado">nasıl</span>? - ¿Cómo está esta comida?</li>
+                <li>Sen <span class="resaltado">nasıl</span> gidiyorsun? - ¿Cómo vas?</li>
+            </ul>
+
+
+            <h4>Ne zaman? - ¿Cuándo?</h4>
+            <p>Se usa para preguntar por el tiempo o momento de algo.</p>
+            <ul class="example-item">
+                <li>Toplantı <span class="resaltado">ne zaman</span>? - ¿Cuándo es la reunión?</li>
+                <li>Sen <span class="resaltado">ne zaman</span> döneceksin? - ¿Cuándo volverás?</li>
+            </ul>
+
+
+
+
+
+    <h4>Actividades:</h4>
+    
+    <div class="activity">
+        <h5>1. Ordena las palabras para formar frases:</h5>
+        <div class="word-ordering">
+            <p>Palabras: çay / ben / içiyorum</p>
+            <input type="text" id="order1" >
+            
+            <p>Palabras: okuyor / kitap / o </p>
+            <input type="text" id="order2" >
+        </div>
+        <button onclick="checkWordOrder()">Verificar</button>
+        <div id="order-result"></div>
+    </div>
+
+    <div class="activity">
+        <h5>2. Completa los huecos:</h5>
+        <p>Sen ___ içiyorsun? (¿Qué bebes?)</p>
+        <input type="text" id="gap1" >
+        
+        <p>Ben ___ okuyorum. (Yo leo un libro)</p>
+        <input type="text" id="gap2" >
+        
+        <button onclick="checkGaps()">Verificar</button>
+        <div id="gaps-result"></div>
+    </div>
+
+    <div class="mini-game">
+        <h5>🎮 Mini-juego: Construye frases interactivas</h5>
+        <div id="sentence-builder">
+            <div class="word-bank">
+                <span class="word-tile" onclick="addWord(this)">Ben</span>
+                <span class="word-tile" onclick="addWord(this)">sen</span>
+                <span class="word-tile" onclick="addWord(this)">o</span>
+                <span class="word-tile" onclick="addWord(this)">kitap</span>
+                <span class="word-tile" onclick="addWord(this)">su</span>
+                <span class="word-tile" onclick="addWord(this)">okuyorum</span>
+                <span class="word-tile" onclick="addWord(this)">içiyorsun</span>
+                <span class="word-tile" onclick="addWord(this)">bir</span>
+            </div>
+            <div class="sentence-area" id="sentence-area">
+                <span class="sentence-prompt">Construye: "Yo leo un libro"</span>
+            </div>
+            <button onclick="checkSentence()">Verificar</button>
+            <button onclick="clearSentence()">Limpiar</button>
+            <div id="sentence-result"></div>
+        </div>
+    </div>
+    </section>
+</main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 Aprende Turco - Libro Interactivo | Diseñado para el aprendizaje autodidacta | Hecho por Juan Manuel Córdoba</p>
+    </footer>
+
+    <script src="js/estructuras/estructurasyfrases.js"></script>
+</body>
+</html>

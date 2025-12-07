@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Aprende Turco - Libro Interactivo</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/actividades/supervivencia/vocabulaaariosupervivenciabasico.css">
+    <link rel="stylesheet" href="css/actividades/supervivencia/matching-verbs.css">
+    <link rel="stylesheet" href="css/actividades/supervivencia/mini-dialogos.css">
+</head>
+<body>
+<header>
+<!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">📚 Aprende Turco</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Página Principal</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main>
+<!-- Sección 7: Vocabulario de Supervivencia -->
+<section id="vocabulario" class="topic-section">
+            <h2>🎒 Vocabulario de Supervivencia</h2>
+            
+
+            <div class="content">
+                <h3>Palabras y Frases Útiles</h3>
+                
+                <h4>🍽️ Comida:</h4>
+                <div class="vocab-category">
+                    <div class="vocab-item">ekmek - pan</div>
+                    <div class="vocab-item">su - agua</div>
+                    <div class="vocab-item">çay - té</div>
+                    <div class="vocab-item">kahve - café</div>
+                    <div class="vocab-item">et - carne</div>
+                    <div class="vocab-item">sebze - verdura</div>
+                    <div class="vocab-item">meyve - fruta</div>
+                </div>
+
+                <h4>🚌 Transporte:</h4>
+                <div class="vocab-category">
+                    <div class="vocab-item">otobüs - autobús</div>
+                    <div class="vocab-item">taksi - taxi</div>
+                    <div class="vocab-item">tren - tren</div>
+                    <div class="vocab-item">bilet - billete</div>
+                    <div class="vocab-item">istasyon - estación</div>
+                </div>
+
+                <h4>🛒 Compras:</h4>
+                <div class="vocab-category">
+                    <div class="vocab-item">para - dinero</div>
+                    <div class="vocab-item">kaç para? - ¿cuánto cuesta?</div>
+                    <div class="vocab-item">ucuz - barato</div>
+                    <div class="vocab-item">pahalı - caro</div>
+                    <div class="vocab-item">market - mercado</div>
+                    <div class="vocab-item">alışveriş - compras</div>
+                </div>
+
+                <h4>🏥 Salud:</h4>
+                <div class="vocab-category">
+                    <div class="vocab-item">hastane - hospital</div>
+                    <div class="vocab-item">doktor - doctor</div>
+                    <div class="vocab-item">ilaç - medicina</div>
+                    <div class="vocab-item">hasta - enfermo</div>
+                    <div class="vocab-item">ağrı - dolor</div>
+                    <div class="vocab-item">yardım - ayuda</div>
+                </div>
+
+                <h4>🗺️ Direcciones:</h4>
+                <div class="vocab-category">
+                    <div class="vocab-item">nerede? - ¿dónde?</div>
+                    <div class="vocab-item">sağ - derecha</div>
+                    <div class="vocab-item">sol - izquierda</div>
+                    <div class="vocab-item">düz - recto</div>
+                    <div class="vocab-item">yakın - cerca</div>
+                    <div class="vocab-item">uzak - lejos</div>
+                </div>
+
+                <h4>Frases de Emergencia:</h4>
+                <div class="emergency-phrases">
+                    <div class="phrase-item"><strong>Yardım edin!</strong> - ¡Ayuda!</div>
+                    <div class="phrase-item"><strong>Türkçe bilmiyorum</strong> - No sé turco</div>
+                    <div class="phrase-item"><strong>İngilizce konuşuyor musunuz?</strong> - ¿Hablas inglés?</div>
+                    <div class="phrase-item"><strong>Kayboldum</strong> - Estoy perdido</div>
+                    <div class="phrase-item"><strong>Polis çağırın</strong> - Llamen a la policía</div>
+                </div>
+
+                <h4>Actividades:</h4>
+<!--actividad numero 1 inicio-->
+<div class="activity">
+    <!-- Panel de información (se genera dinámicamente) -->
+    <div id="vocab-game-info"></div>
+    
+    <h5>Ronda 1: Vocabulario de Supervivencia Básico</h5>
+    
+    <!-- Área de preguntas (se genera dinámicamente) -->
+    <div id="vocab-questions">
+        <p>Para pedir ayuda: <input type="text" id="help" ></p>
+        <p>Lugar donde comes: <input type="text" id="restaurant" p></p>
+        <p>Transporte público: <input type="text" id="bus" ></p>
+    </div>
+    
+    <button onclick="checkVocabulary()">✓ Verificar Respuestas</button>
+    <div id="vocab-result"></div>
+</div>
+
+<!--actividad numero 1 final-->
+
+<!--actividad numero 2 inicio-->
+<div class="activity">
+    <h5>2. Une palabra con traducción:</h5>
+    
+    <div class="game-progress">
+        <div>Ronda: <span id="current-round">1</span> / <span id="total-rounds">5</span></div>
+        <div>Puntos: <span id="score">0</span></div>
+        <div>Vidas: <span id="lives">❤️❤️❤️</span></div>
+    </div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="round-progress" style="width: 20%;"></div>
+    </div>
+    
+    <div class="matching-exercise">
+        <div class="word-column" id="word-column">
+            <!-- Se generarán dinámicamente -->
+        </div>
+        <div class="translation-column" id="translation-column">
+            <!-- Se generarán dinámicamente -->
+        </div>
+    </div>
+    
+    <div id="matching-result"></div>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+        <button id="next-round-btn" onclick="matchingGame.nextRound()" style="width: auto; padding: 0.8rem 2rem; display: none;">
+            Siguiente Ronda →
+        </button>
+        <button onclick="resetMatchingGame()" style="width: auto; padding: 0.8rem 2rem;">
+            Reiniciar Juego
+        </button>
+    </div>
+</div>
+
+<!--final de la actividad 2-->
+
+<!--inicio de la actividad 3-->
+<div class="activity">
+    <h5>3. Mini-diálogos - Completa:</h5>
+    
+    <div class="game-progress">
+        <div>Ronda: <span id="dialogue-round">1</span> / <span id="dialogue-total">6</span></div>
+        <div>Puntos: <span id="dialogue-score">0</span></div>
+        <div>Racha: <span id="dialogue-streak">0</span> 🔥</div>
+    </div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="dialogue-progress" style="width: 16.66%;"></div>
+    </div>
+    
+    <div id="dialogue-container">
+        <!-- Se generarán dinámicamente -->
+    </div>
+    
+    <div id="dialogues-result"></div>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+        <button id="check-dialogue-btn" onclick="dialogueGame.checkAnswer()" style="width: auto; padding: 0.8rem 2rem;">
+            Verificar Respuesta
+        </button>
+        <button id="next-dialogue-btn" onclick="dialogueGame.nextRound()" style="width: auto; padding: 0.8rem 2rem; display: none;">
+            Siguiente Diálogo →
+        </button>
+        <button onclick="resetDialogueGame()" style="width: auto; padding: 0.8rem 2rem;">
+            Reiniciar
+        </button>
+    </div>
+</div>
+
+<!--final de la actividad 3-->
+        </section>
+</main>
+
+            <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Aprende Turco - Plataforma de aprendizaje interactivo</p>
+            <p>Diseñado para el aprendizaje autodidacta | Hecho por Juan Manuel Córdoba</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/supervivencia/vocabulariosupervivenciabsico.js"></script>
+    <script src="js/supervivencia/matchking-verbs.js"></script>
+    <script src="js/supervivencia/mini-dialogos.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+    crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/actividades/pronombres/escoge-actividad.css">
+    <title>Empareja Pronombres - Aprender Turco</title>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>👤 Empareja Pronombres En Turco</h1>
+    <p class="instructions">Arrastra o haz clic para emparejar los pronombres personales en turco con su traducción al español.</p>
+    <div class="score-container">
+        <p>Puntaje: <span id="score">0</span></p>
+        <p>Ronda <span id="roundNum">1</span>/<span id="totalRounds">1</span></p>
+    </div>
+
+    <div class="lists-container">
+        <div class="list">
+            <h3>Turco</h3>
+            <ul id="turkish-list"></ul>
+        </div>
+        <div class="list">
+            <h3>Español</h3>
+            <ul id="spanish-list"></ul>
+        </div>
+    </div>
+
+    <div id="result-message" class="result-message"></div>
+
+    <div class="buttons">
+        <button id="nextBtn">Siguiente Ronda</button>
+        <button id="backBtn" onclick="window.history.back()">Volver a Actividades</button>
+    </div>
+</div>
+
+<script src="js/pronombres/escoge-actividad.js"></script>
+</body>
+</html>

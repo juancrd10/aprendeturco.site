@@ -1,0 +1,34 @@
+/* Estilos para el juego de diálogos */
+#dialogue-container .dialogue {
+    margin-bottom: 1rem;
+}
+
+#dialogue-container .dialogue p {
+    margin: 0.5rem 0;
+    line-height: 1.8;
+}
+
+#dialogue-container input[type="text"]:disabled,
+#dialogue-container select:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Botón de siguiente diálogo */
+#next-dialogue-btn {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+}
+
+#next-dialogue-btn:hover {
+    background: linear-gradient(135deg, #229954, #1e8449);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+}
+
+/* Estilos para racha */
+#dialogue-streak {
+    color: #e74c3c;
+    font-size: 1.2rem;
+    font-weight: bold;
+}

@@ -1,0 +1,38 @@
+/* Botón de siguiente ronda con animación */
+#next-round-btn {
+    background: linear-gradient(135deg, #27ae60, #229954);
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+}
+
+#next-round-btn:hover {
+    background: linear-gradient(135deg, #229954, #1e8449);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+}
+
+/* Animación de pulso para el botón */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 6px 25px rgba(39, 174, 96, 0.6);
+    }
+}
+
+/* Mejorar visualización de elementos deshabilitados */
+.match-word[style*="pointer-events: none"],
+.match-translation[style*="pointer-events: none"] {
+    cursor: not-allowed;
+    filter: grayscale(30%);
+}
+
+/* Responsive para botones */
+@media (max-width: 480px) {
+    #next-round-btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Pronunciación - Alfabeto Turco</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/actividades/alfabeto/pronuncicacion-alfabeto.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎧 Quiz de Pronunciación</h1>
+            <p>Escucha y selecciona la letra correcta</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Pregunta</span>
+                <span class="stat-value" id="current-question">1/20</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Puntos</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Correctas</span>
+                <span class="stat-value" id="correct">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Racha</span>
+                <span class="stat-value" id="streak">0</span>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>Progreso</span>
+                <span id="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="quiz-area">
+            <div class="question-hint" id="question-hint">
+                Escucha atentamente y selecciona la letra
+            </div>
+
+            <div class="audio-player">
+                <div class="audio-content">
+                    <div class="audio-icon" id="audio-icon">🔊</div>
+                    <div class="audio-text">Presiona para escuchar la pronunciación</div>
+                    <button class="play-btn" id="play-btn">
+                        <span id="play-btn-text">▶️ Reproducir</span>
+                    </button>
+                    <div class="replay-info" id="replay-info">Reproducción automática activada</div>
+                </div>
+            </div>
+
+            <div class="options-grid" id="options-grid"></div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn btn-skip" id="skip-btn">⏭️ Saltar</button>
+            <button class="control-btn btn-next" id="next-btn" disabled>Siguiente ➡️</button>
+        </div>
+
+        <div class="buttons">
+            <a href="actividades.html">
+                <button id="backBtn">Volver a Actividades</button>
+            </a>
+        </div>
+
+        <div class="modal" id="results-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="trophy">🏆</div>
+                    <h2>¡Quiz Completado!</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="score-display" id="final-score">0</div>
+                    <div class="score-label">Puntos totales</div>
+                    <div class="performance-rating" id="performance-rating">Excelente</div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-box-value" id="final-correct">0</span>
+                            <span class="stat-box-label">Correctas</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-box-value" id="final-incorrect">0</span>
+                            <span class="stat-box-label">Incorrectas</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-box-value" id="final-accuracy">0%</span>
+                            <span class="stat-box-label">Precisión</span>
+                        </div>
+                    </div>
+                    <button class="modal-btn" id="restart-btn">🔄 Jugar de Nuevo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-element" preload="auto"></audio>
+
+    <script>
+        // CONFIGURACIÓN IMPORTANTE: Cambia esta ruta según tu estructura
+        const AUDIO_BASE_PATH = 'audios/'; // Prueba también: './audios/', '../audios/', '/audios/'
+
+        const TOTAL_QUESTIONS = 20;
+        const POINTS_BASE = 10;
+        const POINTS_STREAK_BONUS = 2;
+        const OPTIONS_COUNT = 8;
+        
+        const turkishAlphabet = ['a', 'b', 'c', 'ç', 'd', 'e', 'f', 'g', 'ğ', 'h', 'ı', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'ö', 'p', 'r', 's', 'ş', 't', 'u', 'ü', 'v', 'y', 'z'];
+
+        const gameState = {
+            currentQuestion: 0, score: 0, correctAnswers: 0, incorrectAnswers: 0,
+            streak: 0, maxStreak: 0, currentLetter: '', answered: false,
+            usedLetters: [], audioPlayed: false
+        };
+
+        const elements = {
+            audioElement: document.getElementById('audio-element'),
+            audioIcon: document.getElementById('audio-icon'),
+            playBtn: document.getElementById('play-btn'),
+            playBtnText: document.getElementById('play-btn-text'),
+            optionsGrid: document.getElementById('options-grid'),
+            nextBtn: document.getElementById('next-btn'),
+            skipBtn: document.getElementById('skip-btn'),
+            questionHint: document.getElementById('question-hint'),
+            currentQuestionDisplay: document.getElementById('current-question'),
+            scoreDisplay: document.getElementById('score'),
+            correctDisplay: document.getElementById('correct'),
+            streakDisplay: document.getElementById('streak'),
+            progressText: document.getElementById('progress-text'),
+            progressFill: document.getElementById('progress-fill'),
+            resultsModal: document.getElementById('results-modal'),
+            finalScore: document.getElementById('final-score'),
+            finalCorrect: document.getElementById('final-correct'),
+            finalIncorrect: document.getElementById('final-incorrect'),
+            finalAccuracy: document.getElementById('final-accuracy'),
+            performanceRating: document.getElementById('performance-rating'),
+            restartBtn: document.getElementById('restart-btn')
+        };
+
+        function initGame() {
+            Object.assign(gameState, {
+                currentQuestion: 0, score: 0, correctAnswers: 0, incorrectAnswers: 0,
+                streak: 0, maxStreak: 0, answered: false, usedLetters: [], audioPlayed: false
+            });
+            updateDisplay();
+            generateQuestion();
+        }
+
+        function generateQuestion() {
+            gameState.answered = false;
+            gameState.audioPlayed = false;
+            elements.nextBtn.disabled = true;
+            elements.skipBtn.disabled = false;
+            elements.playBtn.disabled = false;
+            
+            elements.questionHint.textContent = 'Escucha atentamente y selecciona la letra';
+            elements.questionHint.style.color = 'var(--gray)';
+            elements.questionHint.classList.remove('show-feedback');
+            
+            let availableLetters = turkishAlphabet.filter(l => !gameState.usedLetters.includes(l));
+            if (availableLetters.length === 0) {
+                gameState.usedLetters = [];
+                availableLetters = [...turkishAlphabet];
+            }
+            
+            gameState.currentLetter = availableLetters[Math.floor(Math.random() * availableLetters.length)];
+            gameState.usedLetters.push(gameState.currentLetter);
+            
+            const options = generateOptions(gameState.currentLetter);
+            renderOptions(options);
+            
+            // Probar múltiples extensiones
+            const audioPath = AUDIO_BASE_PATH + gameState.currentLetter;
+            console.log('Intentando cargar audio:', audioPath);
+            
+            elements.audioElement.src = audioPath + '.mp3';
+            elements.audioElement.onerror = () => {
+                console.log('Fallo .mp3, intentando .MP3');
+                elements.audioElement.src = audioPath + '.MP3';
+            };
+            
+            elements.playBtnText.textContent = '▶️ Reproducir';
+            elements.audioIcon.classList.remove('playing');
+            
+            setTimeout(() => {
+                if (!gameState.answered) playAudio();
+            }, 800);
+        }
+
+        function generateOptions(correctLetter) {
+            const options = [correctLetter];
+            const availableLetters = turkishAlphabet.filter(l => l !== correctLetter);
+            while (options.length < OPTIONS_COUNT) {
+                const randomLetter = availableLetters[Math.floor(Math.random() * availableLetters.length)];
+                if (!options.includes(randomLetter)) options.push(randomLetter);
+            }
+            return options.sort(() => Math.random() - 0.5);
+        }
+
+        function renderOptions(options) {
+            elements.optionsGrid.innerHTML = '';
+            options.forEach(letter => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = letter.toUpperCase();
+                btn.dataset.letter = letter;
+                btn.addEventListener('click', () => handleAnswer(letter, btn));
+                elements.optionsGrid.appendChild(btn);
+            });
+        }
+
+        function playAudio() {
+            if (gameState.answered) return;
+            elements.audioElement.currentTime = 0;
+            elements.playBtn.disabled = true;
+            elements.audioIcon.classList.add('playing');
+            elements.playBtnText.textContent = '⏸️ Reproduciendo...';
+            
+            elements.audioElement.play()
+                .then(() => { gameState.audioPlayed = true; })
+                .catch(error => {
+                    console.error('Error:', error);
+                    console.error('Ruta:', elements.audioElement.src);
+                    elements.playBtn.disabled = false;
+                    elements.audioIcon.classList.remove('playing');
+                    elements.playBtnText.textContent = '❌ Error';
+                });
+        }
+
+        elements.audioElement.addEventListener('ended', () => {
+            elements.playBtn.disabled = false;
+            elements.audioIcon.classList.remove('playing');
+            elements.playBtnText.textContent = '🔄 Repetir';
+        });
+
+        function handleAnswer(selectedLetter, btn) {
+            if (gameState.answered) return;
+            gameState.answered = true;
+            elements.skipBtn.disabled = true;
+            elements.playBtn.disabled = true;
+            
+            const allButtons = elements.optionsGrid.querySelectorAll('.option-btn');
+            allButtons.forEach(b => b.disabled = true);
+            
+            if (selectedLetter === gameState.currentLetter) {
+                handleCorrectAnswer(btn, allButtons);
+            } else {
+                handleIncorrectAnswer(btn, allButtons);
+            }
+            
+            updateDisplay();
+            elements.nextBtn.disabled = false;
+        }
+
+        function handleCorrectAnswer(btn, allButtons) {
+            btn.classList.add('correct');
+            gameState.correctAnswers++;
+            gameState.streak++;
+            gameState.maxStreak = Math.max(gameState.maxStreak, gameState.streak);
+            
+            const streakBonus = gameState.streak > 1 ? (gameState.streak - 1) * POINTS_STREAK_BONUS : 0;
+            const points = POINTS_BASE + streakBonus;
+            gameState.score += points;
+            
+            elements.questionHint.textContent = `¡Correcto! +${points} puntos`;
+            elements.questionHint.style.color = 'var(--success)';
+            elements.questionHint.classList.add('show-feedback');
+            
+            if (gameState.streak > 1) {
+                elements.streakDisplay.classList.add('streak-active');
+                setTimeout(() => elements.streakDisplay.classList.remove('streak-active'), 500);
+            }
+        }
+
+        function handleIncorrectAnswer(btn, allButtons) {
+            btn.classList.add('incorrect');
+            gameState.incorrectAnswers++;
+            gameState.streak = 0;
+            
+            allButtons.forEach(b => {
+                if (b.dataset.letter === gameState.currentLetter) {
+                    b.classList.add('correct');
+                } else if (b !== btn) {
+                    b.classList.add('disabled-option');
+                }
+            });
+            
+            elements.questionHint.textContent = `Incorrecto. La respuesta era: ${gameState.currentLetter.toUpperCase()}`;
+            elements.questionHint.style.color = 'var(--danger)';
+            elements.questionHint.classList.add('show-feedback');
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            if (gameState.currentQuestion >= TOTAL_QUESTIONS) {
+                showResults();
+            } else {
+                generateQuestion();
+                updateDisplay();
+            }
+        }
+
+        function skipQuestion() {
+            if (gameState.answered) return;
+            gameState.answered = true;
+            gameState.incorrectAnswers++;
+            gameState.streak = 0;
+            elements.skipBtn.disabled = true;
+            elements.playBtn.disabled = true;
+            
+            const allButtons = elements.optionsGrid.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.letter === gameState.currentLetter) {
+                    btn.classList.add('correct');
+                } else {
+                    btn.classList.add('disabled-option');
+                }
+            });
+            
+            elements.questionHint.textContent = `Pregunta saltada. La respuesta era: ${gameState.currentLetter.toUpperCase()}`;
+            elements.questionHint.style.color = 'var(--warning)';
+            elements.questionHint.classList.add('show-feedback');
+            
+            updateDisplay();
+            elements.nextBtn.disabled = false;
+        }
+
+        function updateDisplay() {
+            elements.currentQuestionDisplay.textContent = `${gameState.currentQuestion + 1}/${TOTAL_QUESTIONS}`;
+            elements.scoreDisplay.textContent = gameState.score;
+            elements.correctDisplay.textContent = gameState.correctAnswers;
+            elements.streakDisplay.textContent = gameState.streak;
+            
+            const progress = ((gameState.currentQuestion + 1) / TOTAL_QUESTIONS) * 100;
+            elements.progressText.textContent = `${Math.round(progress)}%`;
+            elements.progressFill.style.width = `${progress}%`;
+        }
+
+        function showResults() {
+            const accuracy = Math.round((gameState.correctAnswers / TOTAL_QUESTIONS) * 100);
+            elements.finalScore.textContent = gameState.score;
+            elements.finalCorrect.textContent = gameState.correctAnswers;
+            elements.finalIncorrect.textContent = gameState.incorrectAnswers;
+            elements.finalAccuracy.textContent = `${accuracy}%`;
+            
+            let rating = '', ratingClass = '';
+            if (accuracy >= 90) { rating = '🌟 Excelente'; ratingClass = 'rating-excellent'; }
+            else if (accuracy >= 75) { rating = '👍 Muy Bien'; ratingClass = 'rating-good'; }
+            else if (accuracy >= 60) { rating = '📈 Bien'; ratingClass = 'rating-average'; }
+            else { rating = '💪 Sigue Practicando'; ratingClass = 'rating-poor'; }
+            
+            elements.performanceRating.textContent = rating;
+            elements.performanceRating.className = `performance-rating ${ratingClass}`;
+            elements.resultsModal.classList.add('show');
+        }
+
+        function restartGame() {
+            elements.resultsModal.classList.remove('show');
+            initGame();
+        }
+
+        elements.playBtn.addEventListener('click', playAudio);
+        elements.nextBtn.addEventListener('click', nextQuestion);
+        elements.skipBtn.addEventListener('click', skipQuestion);
+        elements.restartBtn.addEventListener('click', restartGame);
+
+        document.addEventListener('keydown', (e) => {
+            if (gameState.answered) return;
+            if (e.code === 'Space' && !elements.playBtn.disabled) {
+                e.preventDefault();
+                playAudio();
+            }
+            if (e.code === 'Enter' && !elements.nextBtn.disabled) {
+                e.preventDefault();
+                nextQuestion();
+            }
+            if (e.key >= '1' && e.key <= '8') {
+                e.preventDefault();
+                const buttons = elements.optionsGrid.querySelectorAll('.option-btn');
+                const index = parseInt(e.key) - 1;
+                if (buttons[index] && !buttons[index].disabled) buttons[index].click();
+            }
+        });
+
+        window.addEventListener('load', initGame);
+        window.addEventListener('beforeunload', (e) => {
+            if (gameState.currentQuestion > 0 && gameState.currentQuestion < TOTAL_QUESTIONS) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>

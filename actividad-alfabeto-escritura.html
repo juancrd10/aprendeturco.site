@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de Escritura Turca</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/actividades/alfabeto/actividad-escritura.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Práctica de Escritura Turca</h1>
+            <p id="roundName">Ronda 1</p>
+            <div class="score-time">
+                <div>Puntos: <span id="score">0</span></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="instructions">
+                <p>Escucha la pronunciación y escribe la letra correcta:</p>
+            </div>
+
+            <div class="letter-container">
+                <button id="playSoundBtn">🔊 Escuchar letra</button>
+                <p class="current-letter" id="currentLetterDisplay">?</p>
+            </div>
+
+            <div class="input-container">
+                <input type="text" id="letterInput" maxlength="1" placeholder="Escribe aquí la letra" autofocus>
+                <button id="submitBtn">Verificar</button>
+            </div>
+
+            <p id="result"></p>
+
+            <div class="buttons">
+                <button id="nextBtn" style="display:none;">Siguiente Ronda</button>
+                <button id="backBtn">Volver a Actividades</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/alfabeto/actividad-escritura.js"></script>
+</body>
+</html>

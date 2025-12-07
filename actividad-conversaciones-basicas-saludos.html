@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversaciones Básicas en Turco</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/actividades/saludos/conversaciones-basicas.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💬 Conversaciones Básicas en Turco</h1>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Ronda</div>
+                <div class="score-value" id="roundDisplay">0/8</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Puntos</div>
+                <div class="score-value" id="scoreDisplay">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Racha</div>
+                <div class="score-value" id="streakDisplay">0🔥</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="game-area">
+            <div class="welcome-screen" id="welcomeScreen">
+                <h2>¡Bienvenido! 👋</h2>
+                <p>
+                    En esta actividad practicarás conversaciones básicas en turco. 
+                    Completa los diálogos seleccionando las expresiones apropiadas para cada situación.
+                    <br><br>
+                    <strong>📝 8 rondas</strong> | <strong>⭐ Gana puntos</strong> | <strong>🔥 Mantén tu racha</strong>
+                </p>
+                <button class="start-btn" onclick="startGame()">¡Comenzar!</button>
+            </div>
+
+            <div class="game-screen hidden" id="gameScreen">
+                <div class="dialogue-box" id="dialogueBox"></div>
+                <div class="options-grid" id="optionsGrid"></div>
+                <div class="feedback hidden" id="feedback"></div>
+                <div class="buttons hidden" id="nextButtonContainer">
+                    <button class="next-btn" onclick="nextRound()">Siguiente →</button>
+                </div>
+            </div>
+
+            <div class="results-screen hidden" id="resultsScreen">
+                <h2>¡Juego Completado!</h2>
+                <div class="stars" id="starsDisplay"></div>
+                <div class="final-score" id="finalScore"></div>
+                <div class="performance" id="performance"></div>
+                <div class="buttons">
+                    <button class="retry-btn" onclick="restartGame()">Jugar de Nuevo</button>
+                    <a href="actividades.html">
+                        <button id="backBtn">Volver a Actividades</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="actividades.html">
+                <button id="backBtn">Volver a Actividades</button>
+            </a>
+        </div>
+    </div>
+
+<script src="js/saludos/coversaciones-basicas.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* Reset y contenedor principal */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #4f46e5, #ec4899); color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; }
+
+.game-container {
+    background: #fff;
+    color: #333;
+    border-radius: 2rem;
+    padding: 2rem;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.buttons { 
+    display:flex; 
+    gap:1rem; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    margin-top:1rem;
+    margin-bottom: 2rem;
+}
+button { 
+    padding:0.75rem 1.5rem; 
+    font-size:1rem; 
+    border:none; 
+    border-radius:1rem; 
+    font-weight:bold; 
+    cursor:pointer; 
+    transition:transform 0.2s, 
+    box-shadow 0.2s; 
+}
+#backBtn { background:#dc3545; 
+    color:#fff; 
+}
+#backBtn:hover { 
+    transform:scale(1.05); 
+    box-shadow:0 5px 15px rgba(0,0,0,0.2); 
+}
+
+
+
+
+.game-header h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.game-header p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+/* Área de juego */
+.game-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.letter-display {
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border: 4px solid #6b5b95;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+input[type="text"] {
+    padding: 0.5rem 1rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid #6b5b95;
+    width: 80%;
+}
+
+button {
+    padding: 0.5rem 1.5rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#playSoundBtn { background: #f59e0b; color: white; }
+#submitBtn { background: #10b981; color: white; }
+#nextBtn { background: #3b82f6; color: white; }
+.back-btn { background: #6b7280; color: white; margin-top: 1rem; width: 100%; }
+
+/* Mensaje de resultado */
+.result-message {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: bold;
+    text-align: center;
+}

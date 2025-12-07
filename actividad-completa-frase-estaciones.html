@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Turco - Las Estaciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .buttons { 
+    display:flex; 
+    gap:1rem; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    margin-top:1rem;
+    margin-bottom: 2rem;
+}
+button { 
+    padding:0.75rem 1.5rem; 
+    font-size:1rem; 
+    border:none; 
+    border-radius:1rem; 
+    font-weight:bold; 
+    cursor:pointer; 
+    transition:transform 0.2s, 
+    box-shadow 0.2s; 
+}
+#backBtn { background:#dc3545; 
+    color:#fff; 
+}
+#backBtn:hover { 
+    transform:scale(1.05); 
+    box-shadow:0 5px 15px rgba(0,0,0,0.2); 
+}
+
+        .activity {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .activity-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .activity-title {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .activity-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Difficulty Selection Screen */
+        .difficulty-screen {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .difficulty-screen h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .difficulty-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .difficulty-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .difficulty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .difficulty-card.easy {
+            border-color: #56ab2f;
+        }
+
+        .difficulty-card.easy:hover,
+        .difficulty-card.easy.selected {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            border-color: #56ab2f;
+            color: white;
+        }
+
+        .difficulty-card.medium {
+            border-color: #f2994a;
+        }
+
+        .difficulty-card.medium:hover,
+        .difficulty-card.medium.selected {
+            background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%);
+            border-color: #f2994a;
+            color: white;
+        }
+
+        .difficulty-card.hard {
+            border-color: #c94b4b;
+        }
+
+        .difficulty-card.hard:hover,
+        .difficulty-card.hard.selected {
+            background: linear-gradient(135deg, #c94b4b 0%, #ff6b6b 100%);
+            border-color: #c94b4b;
+            color: white;
+        }
+
+        .difficulty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .difficulty-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .difficulty-stats {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.85rem;
+        }
+
+        .start-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        /* Game Screen */
+        .game-screen {
+            display: none;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .difficulty-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .difficulty-badge.easy {
+            background: #56ab2f;
+            color: white;
+        }
+
+        .difficulty-badge.medium {
+            background: #f2994a;
+            color: white;
+        }
+
+        .difficulty-badge.hard {
+            background: #c94b4b;
+            color: white;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .season-visual {
+            text-align: center;
+            font-size: 4rem;
+            margin: 1.5rem 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #856404;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.2rem;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .input-answer:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        .input-answer.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .input-answer.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .feedback-message {
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.4s ease;
+        }
+
+        .feedback-message.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .feedback-message.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #0d47a1;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .results-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .results-score {
+            font-size: 3rem;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .result-stat {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .result-stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-stat-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .performance-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .activity {
+                padding: 1.5rem;
+            }
+
+            .activity-title {
+                font-size: 1.5rem;
+            }
+
+            .difficulty-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .game-header {
+                flex-direction: column;
+            }
+
+            .stats-panel {
+                flex-direction: column;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .results-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .input-answer {
+                font-size: 1rem;
+            }
+
+            .season-visual {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="activity">
+            <div class="activity-header">
+                <div class="activity-title">🇹🇷 Las Estaciones en Turco</div>
+                <div class="activity-subtitle">Aprende el vocabulario de las estaciones del año y el clima</div>
+            </div>
+
+            <!-- Difficulty Selection Screen -->
+            <div class="difficulty-screen" id="difficultyScreen">
+                <h3>Selecciona tu nivel de dificultad</h3>
+                <div class="difficulty-cards">
+                    <div class="difficulty-card easy" onclick="selectDifficulty('easy')">
+                        <div class="difficulty-icon">🟢</div>
+                        <div class="difficulty-name">Fácil</div>
+                        <div class="difficulty-desc">Estaciones básicas y meses</div>
+                        <div class="difficulty-stats">
+                            <div>📝 12 palabras</div>
+                            <div>💡 Con pistas</div>
+                            <div>⭐ +10 puntos</div>
+                        </div>
+                    </div>
+                    <div class="difficulty-card medium" onclick="selectDifficulty('medium')">
+                        <div class="difficulty-icon">🟡</div>
+                        <div class="difficulty-name">Medio</div>
+                        <div class="difficulty-desc">Clima y fenómenos naturales</div>
+                        <div class="difficulty-stats">
+                            <div>📝 15 palabras</div>
+                            <div>💡 Algunas pistas</div>
+                            <div>⭐ +20 puntos</div>
+                        </div>
+                    </div>
+                    <div class="difficulty-card hard" onclick="selectDifficulty('hard')">
+                        <div class="difficulty-icon">🔴</div>
+                        <div class="difficulty-name">Difícil</div>
+                        <div class="difficulty-desc">Frases y descripciones completas</div>
+                        <div class="difficulty-stats">
+                            <div>📝 15 palabras</div>
+                            <div>💡 Sin pistas</div>
+                            <div>⭐ +30 puntos</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="start-btn" id="startBtn" onclick="startGame()" disabled>
+                    Comenzar Actividad 🚀
+                </button>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="game-screen" id="gameScreen">
+                <div class="game-header">
+                    <div class="difficulty-badge" id="difficultyBadge"></div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label" id="progressLabel">Pregunta 1 de 12</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-panel">
+                    <div class="stat-card">
+                        <div class="stat-label">Puntos</div>
+                        <div class="stat-value" id="scoreValue">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Racha</div>
+                        <div class="stat-value" id="streakValue">0 🔥</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Correctas</div>
+                        <div class="stat-value" id="correctValue">0</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-number" id="questionNumber">Pregunta 1</div>
+                    <div class="season-visual" id="seasonVisual"></div>
+                    <div class="question-text" id="questionText"></div>
+                    <div class="hint-box" id="hintBox" style="display:none;"></div>
+                </div>
+
+                <input type="text" class="input-answer" id="answerInput" placeholder="Escribe tu respuesta en turco...">
+                
+                <div id="feedbackContainer"></div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">
+                        Verificar Respuesta ✓
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+                        Siguiente Pregunta ➡️
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetGame()">
+                        Reiniciar 🔄
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="results-screen" id="resultsScreen">
+                <div class="results-icon" id="resultsIcon"></div>
+                <div class="results-title">¡Actividad Completada!</div>
+                <div class="results-score" id="finalScore"></div>
+                
+                <div class="performance-message" id="performanceMessage"></div>
+
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="totalCorrect">0</div>
+                        <div class="result-stat-label">Respuestas Correctas</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="totalIncorrect">0</div>
+                        <div class="result-stat-label">Respuestas Incorrectas</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="maxStreak">0</div>
+                        <div class="result-stat-label">Mejor Racha 🔥</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="accuracy">0%</div>
+                        <div class="result-stat-label">Precisión</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="resetGame()">
+                        Jugar de Nuevo 🎮
+                    </button>
+                    <button class="btn btn-secondary" onclick="changeDifficulty()">
+                        Cambiar Dificultad 🎯
+                    </button>
+                </div>
+            </div>
+                <div class="buttons">
+            <a href="actividades.html">
+                <button id="backBtn">Volver a Actividades</button>
+            </a>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            easy: [
+                { spanish: "Primavera", turkish: "ilkbahar", hint: "Empieza con 'ilk'", emoji: "🌸", explanation: "La estación de las flores y el renacimiento" },
+                { spanish: "Verano", turkish: "yaz", hint: "Tres letras muy corta", emoji: "☀️", explanation: "La estación más calurosa del año" },
+                { spanish: "Otoño", turkish: "sonbahar", hint: "Empieza con 'son'", emoji: "🍂", explanation: "La estación de las hojas caídas" },
+                { spanish: "Invierno", turkish: "kış", hint: "Dos letras, muy corta", emoji: "❄️", explanation: "La estación más fría del año" },
+                { spanish: "Enero", turkish: "ocak", hint: "Empieza con 'o'", emoji: "🗓️", explanation: "Primer mes del año" },
+                { spanish: "Febrero", turkish: "şubat", hint: "Empieza con 'ş'", emoji: "🗓️", explanation: "Segundo mes del año" },
+                { spanish: "Marzo", turkish: "mart", hint: "Empieza con 'm'", emoji: "🗓️", explanation: "Tercer mes del año" },
+                { spanish: "Abril", turkish: "nisan", hint: "Empieza con 'n'", emoji: "🗓️", explanation: "Cuarto mes del año" },
+                { spanish: "Mayo", turkish: "mayıs", hint: "Similar al español", emoji: "🗓️", explanation: "Quinto mes del año" },
+                { spanish: "Junio", turkish: "haziran", hint: "Empieza con 'h'", emoji: "🗓️", explanation: "Sexto mes del año" },
+                { spanish: "Sol", turkish: "güneş", hint: "Empieza con 'gü'", emoji: "☀️", explanation: "Brilla en el cielo" },
+                { spanish: "Lluvia", turkish: "yağmur", hint: "Empieza con 'y'", emoji: "🌧️", explanation: "Agua que cae del cielo" }
+            ],
+            medium: [
+                { spanish: "Nieve", turkish: "kar", hint: "Tres letras", emoji: "❄️", explanation: "Cae en invierno" },
+                { spanish: "Viento", turkish: "rüzgar", hint: "Empieza con 'r'", emoji: "💨", explanation: "Movimiento del aire" },
+                { spanish: "Nube", turkish: "bulut", hint: "Empieza con 'b'", emoji: "☁️", explanation: "Flotante en el cielo" },
+                { spanish: "Tormenta", turkish: "fırtına", hint: "Empieza con 'f'", emoji: "⛈️", explanation: "Clima violento" },
+                { spanish: "Relámpago", turkish: "şimşek", hint: "Empieza con 'ş'", emoji: "⚡", explanation: "Luz en tormenta" },
+                { spanish: "Trueno", turkish: "gök gürültüsü", hint: "Dos palabras", emoji: "🌩️", explanation: "Sonido de tormenta" },
+                { spanish: "Niebla", turkish: "sis", hint: "Tres letras", emoji: "🌫️", explanation: "Reduce la visibilidad" },
+                { spanish: "Arcoíris", turkish: "gökkuşağı", hint: "Empieza con 'gök'", emoji: "🌈", explanation: "Siete colores" },
+                { spanish: "Calor", turkish: "sıcak", hint: "Empieza con 's'", emoji: "🔥", explanation: "Temperatura alta" },
+                { spanish: "Frío", turkish: "soğuk", hint: "Empieza con 'so'", emoji: "🧊", explanation: "Temperatura baja" },
+                { spanish: "Temperatura", turkish: "sıcaklık", hint: "Similar a 'sıcak'", emoji: "🌡️", explanation: "Medida del calor" },
+                { spanish: "Clima", turkish: "iklim", hint: "Empieza con 'i'", emoji: "🌍", explanation: "Condiciones atmosféricas" },
+                { spanish: "Cielo", turkish: "gökyüzü", hint: "Empieza con 'gök'", emoji: "🌌", explanation: "Arriba de nosotros" },
+                { spanish: "Estrella", turkish: "yıldız", hint: "Empieza con 'y'", emoji: "⭐", explanation: "Brilla en la noche" },
+                { spanish: "Luna", turkish: "ay", hint: "Dos letras muy corta", emoji: "🌙", explanation: "Satélite de la Tierra" }
+            ],
+            hard: [
+                { spanish: "Hace buen tiempo", turkish: "hava güzel", hint: "", emoji: "😊", explanation: "Expresión para describir buen clima" },
+                { spanish: "Hace mal tiempo", turkish: "hava kötü", hint: "", emoji: "😞", explanation: "Expresión para describir mal clima" },
+                { spanish: "Está lloviendo", turkish: "yağmur yağıyor", hint: "", emoji: "🌧️", explanation: "Acción presente de lluvia" },
+                { spanish: "Está nevando", turkish: "kar yağıyor", hint: "", emoji: "❄️", explanation: "Acción presente de nieve" },
+                { spanish: "Hace calor", turkish: "hava sıcak", hint: "", emoji: "🌡️", explanation: "Descripción de temperatura alta" },
+                { spanish: "Hace frío", turkish: "hava soğuk", hint: "", emoji: "🥶", explanation: "Descripción de temperatura baja" },
+                { spanish: "Está nublado", turkish: "hava bulutlu", hint: "", emoji: "☁️", explanation: "Cielo con nubes" },
+                { spanish: "Está soleado", turkish: "hava güneşli", hint: "", emoji: "☀️", explanation: "Cielo con sol" },
+                { spanish: "Hace viento", turkish: "hava rüzgarlı", hint: "", emoji: "💨", explanation: "Descripción de viento presente" },
+                { spanish: "Amanecer", turkish: "gün doğumu", hint: "", emoji: "🌅", explanation: "Salida del sol" },
+                { spanish: "Atardecer", turkish: "gün batımı", hint: "", emoji: "🌇", explanation: "Puesta del sol" },
+                { spanish: "Medianoche", turkish: "gece yarısı", hint: "", emoji: "🌃", explanation: "Mitad de la noche" },
+                { spanish: "Mediodía", turkish: "öğle vakti", hint: "", emoji: "🕛", explanation: "Mitad del día" },
+                { spanish: "¿Qué tiempo hace?", turkish: "hava nasıl", hint: "", emoji: "❓", explanation: "Pregunta sobre el clima" },
+                { spanish: "El clima está cambiando", turkish: "hava değişiyor", hint: "", emoji: "🔄", explanation: "Cambio de condiciones atmosféricas" }
+            ]
+        };
+
+        let gameState = {
+            difficulty: null,
+            currentQuestion: 0,
+            score: 0,
+            streak: 0,
+            maxStreak: 0,
+            correct: 0,
+            incorrect: 0,
+            answered: false,
+            questionSet: []
+        };
+
+        function selectDifficulty(level) {
+            document.querySelectorAll('.difficulty-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.difficulty-card').classList.add('selected');
+            gameState.difficulty = level;
+            document.getElementById('startBtn').disabled = false;
+        }
+
+        function startGame() {
+            gameState.questionSet = [...questions[gameState.difficulty]];
+            gameState.currentQuestion = 0;
+            gameState.score = 0;
+            gameState.streak = 0;
+            gameState.maxStreak = 0;
+            gameState.correct = 0;
+            gameState.incorrect = 0;
+            gameState.answered = false;
+
+            document.getElementById('difficultyScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            
+            const badge = document.getElementById('difficultyBadge');
+            badge.className = `difficulty-badge ${gameState.difficulty}`;
+            badge.innerHTML = getDifficultyIcon(gameState.difficulty) + ' ' + getDifficultyName(gameState.difficulty);
+            
+            loadQuestion();
+        }
+
+        function getDifficultyIcon(diff) {
+            const icons = { easy: '🟢', medium: '🟡', hard: '🔴' };
+            return icons[diff];
+        }
+
+        function getDifficultyName(diff) {
+            const names = { easy: 'Fácil', medium: 'Medio', hard: 'Difícil' };
+            return names[diff];
+        }
+
+        function loadQuestion() {
+            if (gameState.currentQuestion >= gameState.questionSet.length) {
+                showResults();
+                return;
+            }
+
+            gameState.answered = false;
+            const question = gameState.questionSet[gameState.currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = `Pregunta ${gameState.currentQuestion + 1}`;
+            document.getElementById('seasonVisual').textContent = question.emoji;
+            document.getElementById('questionText').textContent = `¿Cómo se dice "${question.spanish}" en turco?`;
+            
+            const hintBox = document.getElementById('hintBox');
+            if (question.hint && gameState.difficulty !== 'hard') {
+                hintBox.style.display = 'block';
+                hintBox.innerHTML = `💡 Pista: ${question.hint}`;
+            } else {
+                hintBox.style.display = 'none';
+            }
+            
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').className = 'input-answer';
+            document.getElementById('answerInput').disabled = false;
+            document.getElementById('feedbackContainer').innerHTML = '';
+            
+            document.getElementById('checkBtn').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'none';
+            
+            updateProgress();
+            updateStats();
+        }
+
+        function normalizeText(text) {
+            return text.toLowerCase().trim()
+                .replace(/ı/g, 'i')
+                .replace(/İ/g, 'i')
+                .replace(/ğ/g, 'g')
+                .replace(/Ğ/g, 'g')
+                .replace(/ü/g, 'u')
+                .replace(/Ü/g, 'u')
+                .replace(/ş/g, 's')
+                .replace(/Ş/g, 's')
+                .replace(/ö/g, 'o')
+                .replace(/Ö/g, 'o')
+                .replace(/ç/g, 'c')
+                .replace(/Ç/g, 'c');
+        }
+
+        function checkAnswer() {
+            if (gameState.answered) return;
+            
+            const userAnswer = document.getElementById('answerInput').value.trim().toLowerCase();
+            if (!userAnswer) {
+                alert('Por favor escribe una respuesta');
+                return;
+            }
+            
+            gameState.answered = true;
+            const question = gameState.questionSet[gameState.currentQuestion];
+            const correctAnswer = question.turkish.toLowerCase();
+            
+            const isCorrect = userAnswer === correctAnswer || normalizeText(userAnswer) === normalizeText(correctAnswer);
+            
+            const inputField = document.getElementById('answerInput');
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            
+            if (isCorrect) {
+                inputField.className = 'input-answer correct';
+                const points = getPoints();
+                gameState.score += points;
+                gameState.correct++;
+                gameState.streak++;
+                if (gameState.streak > gameState.maxStreak) {
+                    gameState.maxStreak = gameState.streak;
+                }
+                
+                let streakBonus = '';
+                if (gameState.streak > 1) {
+                    streakBonus = ` (¡Racha de ${gameState.streak}! +${Math.min(gameState.streak * 5, 50)} puntos extra)`;
+                }
+                
+                feedbackContainer.innerHTML = `
+                    <div class="feedback-message correct">
+                        ✓ ¡Excelente! La respuesta correcta es: <strong>${question.turkish}</strong>
+                        <br>Has ganado ${points} puntos${streakBonus}! 🎉
+                    </div>
+                    <div class="explanation-box">
+                        📚 <strong>${question.explanation}</strong>
+                    </div>
+                `;
+            } else {
+                inputField.className = 'input-answer incorrect';
+                gameState.incorrect++;
+                gameState.streak = 0;
+                
+                feedbackContainer.innerHTML = `
+                    <div class="feedback-message incorrect">
+                        ✗ Incorrecto. La respuesta correcta es: <strong>${question.turkish}</strong>
+                    </div>
+                    <div class="explanation-box">
+                        📚 <strong>${question.spanish}</strong> se dice <strong>"${question.turkish}"</strong> en turco.<br>
+                        ${question.explanation}
+                    </div>
+                `;
+            }
+            
+            inputField.disabled = true;
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+            
+            updateStats();
+        }
+
+        function getPoints() {
+            const basePoints = { easy: 10, medium: 20, hard: 30 };
+            const streakBonus = Math.min(gameState.streak * 5, 50);
+            return basePoints[gameState.difficulty] + streakBonus;
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            loadQuestion();
+        }
+
+        function updateProgress() {
+            const progress = ((gameState.currentQuestion + 1) / gameState.questionSet.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressLabel').textContent = 
+                `Pregunta ${gameState.currentQuestion + 1} de ${gameState.questionSet.length}`;
+        }
+
+        function updateStats() {
+            document.getElementById('scoreValue').textContent = gameState.score;
+            document.getElementById('streakValue').textContent = gameState.streak + ' 🔥';
+            document.getElementById('correctValue').textContent = gameState.correct;
+        }
+
+        function showResults() {
+            document.getElementById('gameScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            const accuracy = Math.round((gameState.correct / gameState.questionSet.length) * 100);
+            
+            document.getElementById('finalScore').textContent = `${gameState.score} puntos`;
+            document.getElementById('totalCorrect').textContent = gameState.correct;
+            document.getElementById('totalIncorrect').textContent = gameState.incorrect;
+            document.getElementById('maxStreak').textContent = gameState.maxStreak;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            
+            let icon, message;
+            if (accuracy === 100) {
+                icon = '🏆';
+                message = '¡PERFECTO! ¡Dominas las estaciones en turco a la perfección! 🌟';
+            } else if (accuracy >= 90) {
+                icon = '⭐';
+                message = '¡Increíble! Tienes un excelente conocimiento del vocabulario de estaciones.';
+            } else if (accuracy >= 70) {
+                icon = '👏';
+                message = '¡Muy bien! Estás progresando mucho en tu aprendizaje del turco.';
+            } else if (accuracy >= 50) {
+                icon = '👍';
+                message = '¡Buen intento! Sigue practicando para mejorar tu vocabulario.';
+            } else {
+                icon = '📚';
+                message = 'Sigue practicando. Cada intento te acerca más a dominar el turco.';
+            }
+            
+            document.getElementById('resultsIcon').textContent = icon;
+            document.getElementById('performanceMessage').textContent = message;
+        }
+
+        function resetGame() {
+            gameState.difficulty = null;
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'none';
+            document.getElementById('difficultyScreen').style.display = 'block';
+            document.querySelectorAll('.difficulty-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById('startBtn').disabled = true;
+        }
+
+        function changeDifficulty() {
+            resetGame();
+        }
+
+        // Event listener for Enter key
+        document.addEventListener('DOMContentLoaded', function() {
+            const answerInput = document.getElementById('answerInput');
+            if (answerInput) {
+                answerInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        if (!gameState.answered) {
+                            checkAnswer();
+                        } else {
+                            nextQuestion();
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

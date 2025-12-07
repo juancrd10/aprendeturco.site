@@ -1,0 +1,41 @@
+.months-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.month-item {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(116, 185, 255, 0.3);
+}
+
+.month-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(116, 185, 255, 0.4);
+}
+
+.fun-fact {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+    border-left: 5px solid #e17055;
+}
+
+.fun-fact h4 {
+    color: #2d3436;
+    margin-bottom: 10px;
+}
+
+.fun-fact p {
+    color: #636e72;
+    line-height: 1.6;
+    margin: 0;
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/actividades/pronombres/rellena-actividad.css">
+    <title>Pronombres Personales en Turco</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pronombres Personales en Turco</h1>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Ronda</div>
+                <div class="score-value" id="roundDisplay">0/8</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Puntos</div>
+                <div class="score-value" id="scoreDisplay">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Racha</div>
+                <div class="score-value" id="streakDisplay">0🔥</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="game-area">
+            <div class="welcome-screen" id="welcomeScreen">
+                <h2>¡Aprende los Pronombres! 📚</h2>
+                <p>
+                    En esta actividad practicarás los pronombres personales en turco. 
+                    Completa las oraciones seleccionando el pronombre correcto.
+                    <br><br>
+                    <strong>📝 8 rondas</strong> | <strong>⭐ Gana puntos</strong> | <strong>🔥 Mantén tu racha</strong>
+                </p>
+                <button class="start-btn" onclick="startGame()">¡Comenzar!</button>
+            </div>
+
+            <div class="game-screen hidden" id="gameScreen">
+                <div class="question-box" id="questionBox"></div>
+                <div class="options-grid" id="optionsGrid"></div>
+                <div class="feedback hidden" id="feedback"></div>
+                <div class="buttons hidden" id="nextButtonContainer">
+                    <button class="next-btn" onclick="nextRound()">Siguiente →</button>
+                </div>
+            </div>
+
+            <div class="results-screen hidden" id="resultsScreen">
+                <h2>¡Juego Completado!</h2>
+                <div class="stars" id="starsDisplay"></div>
+                <div class="final-score" id="finalScore"></div>
+                <div class="performance" id="performance"></div>
+                <div class="buttons">
+                    <button class="retry-btn" onclick="restartGame()">Jugar de Nuevo</button>
+                    <button id="backBtn" onclick="goBack()">Volver a Actividades</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button id="backBtn" onclick="goBack()">Volver a Actividades</button>
+        </div>
+    </div>
+
+<script src="js/pronombres/rellena-actividad.js"></script>
+</body>
+</html>

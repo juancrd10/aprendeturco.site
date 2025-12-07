@@ -1,0 +1,84 @@
+/* Estilos específicos para la actividad de completar frases */
+
+.sentence-item {
+    background: #f8f9fa;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border-left: 4px solid #28a745;
+    transition: all 0.3s ease;
+}
+
+.sentence-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.sentence-item p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+.sentence-context {
+    margin-bottom: 8px;
+}
+
+.sentence-text {
+    font-weight: bold;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.answer-feedback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Mejoras visuales para el feedback de frases */
+.answer-item .sentence-context {
+    width: 100%;
+    padding: 8px;
+    background: rgba(108, 117, 125, 0.1);
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.answer-item .answer-feedback {
+    padding-left: 8px;
+}
+
+/* Responsive específico para frases */
+@media (max-width: 768px) {
+    .sentence-item {
+        padding: 12px;
+        margin: 8px 0;
+    }
+    
+    .sentence-item p {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .answer-feedback {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sentence-text {
+        font-size: 0.9rem;
+        line-height: 1.3;
+    }
+    
+    .answer-item .sentence-context {
+        padding: 6px;
+        font-size: 0.85rem;
+    }
+}

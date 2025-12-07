@@ -1,0 +1,143 @@
+/* ============================================
+   CSS ADICIONAL PARA SISTEMA DE JUEGO CON RONDAS
+   (Agrega esto a tu CSS existente sin reemplazar nada)
+   ============================================ */
+
+/* Panel de información del juego */
+#game-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.game-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.info-label {
+    display: block;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.info-value {
+    display: block;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Botón de siguiente ronda */
+.next-round-btn {
+    margin-top: 15px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.next-round-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.next-round-btn:active {
+    transform: translateY(0);
+}
+
+/* Resultados finales - Agrega clase .final */
+.result.final {
+    font-size: 1.1em;
+    padding: 20px;
+    margin-top: 20px;
+    animation: slideInGame 0.5s ease-out;
+}
+
+/* Nueva animación slideInGame para evitar conflicto */
+@keyframes slideInGame {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mejora visual para resultados correctos e incorrectos */
+.result.correct {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+    animation: pulseGame 0.6s ease-out;
+}
+
+.result.incorrect {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%) !important;
+    animation: shakeGame 0.5s ease-out;
+}
+
+/* Nuevas animaciones con nombres únicos */
+@keyframes pulseGame {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shakeGame {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Mejora para tarjetas emparejadas */
+.subject-card.matched,
+.verb-card.matched {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+    color: white !important;
+    border-color: #1e7e34 !important;
+    transform: scale(0.95);
+    animation: matchSuccess 0.6s ease-out;
+}
+
+@keyframes matchSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(0.95) rotate(0deg); }
+}
+
+/* Responsive para el panel de información */
+@media (max-width: 600px) {
+    .game-info {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .info-value {
+        font-size: 1.2em;
+    }
+    
+    .next-round-btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>🎮 Empareja Palabras Turco-Español</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .game-title {
+            text-align: center;
+            color: #333;
+            margin-top: 5.5rem;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .round-info, .score-info {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            font-size: 1.1em;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #2196F3, #9C27B0);
+            transition: width 0.8s ease;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .matching-area {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin: 30px 0;
+            min-height: 300px;
+        }
+
+        .match-column {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .column-header {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            color: #333;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .match-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            border: 3px solid transparent;
+            user-select: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .match-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .match-item.selected {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+            border-color: #fff;
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        .match-item.matched {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            cursor: default;
+            opacity: 0.9;
+            transform: scale(0.98);
+            animation: matchSuccess 0.6s ease-in-out;
+        }
+
+        .match-item.matched:hover {
+            transform: scale(0.98);
+        }
+
+        .match-item.error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateY(-3px) scale(1.05); }
+            50% { transform: translateY(-3px) scale(1.1); }
+        }
+
+        @keyframes matchSuccess {
+            0% { transform: scale(1.05); }
+            50% { transform: scale(1.15) rotate(2deg); }
+            100% { transform: scale(0.98); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .game-controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .game-btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .game-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .game-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .game-btn.next-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .game-btn.reset-btn {
+            background: linear-gradient(45deg, #9C27B0, #7B1FA2);
+            box-shadow: 0 6px 20px rgba(156, 39, 176, 0.4);
+        }
+
+        .result-area {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            animation: slideUp 0.6s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+        }
+
+        .result.round-complete {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .result.game-complete {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #333;
+            font-size: 1.4em;
+            animation: celebration 1s ease-in-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.05) rotate(1deg); }
+            75% { transform: scale(1.05) rotate(-1deg); }
+        }
+
+        .celebration-emoji {
+            font-size: 2em;
+            animation: bounce 1s infinite;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .game-title {
+                font-size: 1.8em;
+            }
+
+            .matching-area {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .match-column {
+                min-width: 280px;
+                width: 100%;
+            }
+
+            .game-header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .match-item {
+                font-size: 1em;
+                padding: 12px 15px;
+            }
+
+            .game-btn {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+        }
+
+/* Footer */
+.footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+@media (max-width: 768px) {
+    .back-button {
+        padding: 10px 15px;
+        font-size: 0.9em;
+        top: 15px;
+        left: 15px;
+    }
+}
+    </style>
+</head>
+<body>
+<main>
+    <div class="game-container">
+        <h1 class="game-title">🎮 Empareja Palabras Turco-Español</h1>
+        
+        <div class="game-header">
+            <div class="round-info" id="round-info">🎯 Ronda 1 de 5</div>
+            <div class="score-info" id="score-info">⭐ Puntos: 0</div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-label">Progreso del Juego</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="matching-area" id="matching-area">
+            <div class="match-column" id="turkish-column">
+                <div class="column-header">🇹🇷 Türkçe</div>
+            </div>
+            <div class="match-column" id="spanish-column">
+                <div class="column-header">🇪🇸 Español</div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button class="game-btn" onclick="startGame()" id="start-btn">🚀 Comenzar Juego</button>
+            <button class="game-btn next-btn" onclick="nextRound()" id="next-btn" style="display: none;">➡️ Siguiente Ronda</button>
+            <button class="game-btn reset-btn" onclick="resetGame()" id="reset-btn" style="display: none;">🔄 Reiniciar</button>
+        </div>
+
+        <div class="result-area">
+            <div id="game-result"></div>
+        </div>
+
+        <div class="stats" id="stats" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-number" id="correct-matches">0</div>
+                <div class="stat-label">Aciertos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="total-attempts">0</div>
+                <div class="stat-label">Intentos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="accuracy">0%</div>
+                <div class="stat-label">Precisión</div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- HTML - Agregar después de <body> -->
+<button class="back-button" onclick="goBack()" title="Volver al inicio">
+    Volver al Inicio
+</button>
+
+    <script>
+        // Variables globales del juego
+        let currentRound = 0;
+        let totalRounds = 5;
+        let score = 0;
+        let correctMatches = 0;
+        let totalAttempts = 0;
+        let gameData = [];
+        let roundCompleted = false;
+
+        // Datos de todas las rondas
+        const allRounds = [
+            // Ronda 1: Saludos básicos
+            [
+                {turkish: 'Merhaba', spanish: 'Hola'},
+                {turkish: 'Günaydın', spanish: 'Buenos días'},
+                {turkish: 'İyi geceler', spanish: 'Buenas noches'},
+                {turkish: 'Hoşça kal', spanish: 'Adiós'}
+            ],
+            // Ronda 2: Cortesía
+            [
+                {turkish: 'Teşekkürler', spanish: 'Gracias'},
+                {turkish: 'Özür dilerim', spanish: 'Lo siento'},
+                {turkish: 'Lütfen', spanish: 'Por favor'},
+                {turkish: 'Rica ederim', spanish: 'De nada'}
+            ],
+            // Ronda 3: Preguntas básicas
+            [
+                {turkish: 'Nasılsın?', spanish: '¿Cómo estás?'},
+                {turkish: 'Adın ne?', spanish: '¿Cómo te llamas?'},
+                {turkish: 'Kaç yaşındasın?', spanish: '¿Cuántos años tienes?'},
+                {turkish: 'Nerelisin?', spanish: '¿De dónde eres?'}
+            ],
+            // Ronda 4: Respuestas comunes
+            [
+                {turkish: 'İyiyim', spanish: 'Estoy bien'},
+                {turkish: 'Teşekkür ederim', spanish: 'Gracias'},
+                {turkish: 'Anlamıyorum', spanish: 'No entiendo'},
+                {turkish: 'Türkiye\'liyim', spanish: 'Soy de Turquía'}
+            ],
+            // Ronda 5: Palabras útiles
+            [
+                {turkish: 'Evet', spanish: 'Sí'},
+                {turkish: 'Hayır', spanish: 'No'},
+                {turkish: 'Belki', spanish: 'Tal vez'},
+                {turkish: 'Tabii ki', spanish: 'Por supuesto'}
+            ]
+        ];
+
+        // Función para mezclar array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Función para actualizar la UI
+        function updateUI() {
+            document.getElementById('round-info').textContent = `🎯 Ronda ${currentRound + 1} de ${totalRounds}`;
+            document.getElementById('score-info').textContent = `⭐ Puntos: ${score}`;
+            
+            const progressPercent = ((currentRound) / totalRounds) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+
+            // Actualizar estadísticas
+            document.getElementById('correct-matches').textContent = correctMatches;
+            document.getElementById('total-attempts').textContent = totalAttempts;
+            const accuracy = totalAttempts > 0 ? Math.round((correctMatches / totalAttempts) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        // Función para iniciar el juego
+        function startGame() {
+            currentRound = 0;
+            initRound();
+        }
+
+        // Función para inicializar una ronda
+        function initRound() {
+            if (currentRound >= totalRounds) {
+                showGameComplete();
+                return;
+            }
+
+            roundCompleted = false;
+            document.getElementById('game-result').innerHTML = '';
+            
+            // Obtener datos de la ronda actual
+            gameData = [...allRounds[currentRound]];
+            
+            // Mezclar arrays
+            const turkishWords = [...gameData];
+            const spanishWords = [...gameData];
+            shuffleArray(turkishWords);
+            shuffleArray(spanishWords);
+            
+            // Limpiar columnas y recrear
+            const turkishColumn = document.getElementById('turkish-column');
+            const spanishColumn = document.getElementById('spanish-column');
+            
+            turkishColumn.innerHTML = '<div class="column-header">🇹🇷 Türkçe</div>';
+            spanishColumn.innerHTML = '<div class="column-header">🇪🇸 Español</div>';
+            
+            // Crear elementos turcos
+            turkishWords.forEach((pair) => {
+                const item = document.createElement('div');
+                item.className = 'match-item';
+                item.textContent = pair.turkish;
+                item.dataset.pair = pair.turkish;
+                item.dataset.type = 'turkish';
+                item.addEventListener('click', () => selectItem(item));
+                turkishColumn.appendChild(item);
+            });
+            
+            // Crear elementos españoles
+            spanishWords.forEach((pair) => {
+                const item = document.createElement('div');
+                item.className = 'match-item';
+                item.textContent = pair.spanish;
+                item.dataset.pair = pair.turkish;
+                item.dataset.type = 'spanish';
+                item.addEventListener('click', () => selectItem(item));
+                spanishColumn.appendChild(item);
+            });
+            
+            updateUI();
+            updateButtons();
+            document.getElementById('stats').style.display = 'flex';
+        }
+
+        // Función para seleccionar un elemento
+        function selectItem(item) {
+            if (item.classList.contains('matched') || roundCompleted) return;
+            
+            // Deseleccionar otros items del mismo tipo
+            const sameTypeItems = document.querySelectorAll(`.match-item.selected[data-type="${item.dataset.type}"]`);
+            sameTypeItems.forEach(el => el.classList.remove('selected'));
+            
+            item.classList.add('selected');
+            
+            // Verificar si tenemos dos elementos seleccionados
+            const selectedItems = document.querySelectorAll('.match-item.selected');
+            if (selectedItems.length === 2) {
+                checkMatch(selectedItems[0], selectedItems[1]);
+            }
+        }
+
+        // Función para verificar coincidencias
+        function checkMatch(item1, item2) {
+            totalAttempts++;
+            
+            setTimeout(() => {
+                if (item1.dataset.pair === item2.dataset.pair) {
+                    // Match correcto
+                    correctMatches++;
+                    score += 10;
+                    
+                    item1.classList.remove('selected');
+                    item2.classList.remove('selected');
+                    item1.classList.add('matched');
+                    item2.classList.add('matched');
+                    
+                    updateUI();
+                    
+                    // Verificar si la ronda está completa
+                    const allMatched = document.querySelectorAll('.match-item.matched').length;
+                    const totalItems = document.querySelectorAll('.match-item').length;
+                    
+                    if (allMatched === totalItems) {
+                        roundCompleted = true;
+                        setTimeout(() => completeRound(), 1000);
+                    }
+                } else {
+                    // Match incorrecto
+                    item1.classList.remove('selected');
+                    item2.classList.remove('selected');
+                    item1.classList.add('error');
+                    item2.classList.add('error');
+                    
+                    setTimeout(() => {
+                        item1.classList.remove('error');
+                        item2.classList.remove('error');
+                    }, 500);
+                }
+                
+                updateUI();
+            }, 500);
+        }
+
+        // Función para completar una ronda
+        function completeRound() {
+            const roundBonus = 20;
+            score += roundBonus;
+            updateUI();
+            
+            const result = document.getElementById('game-result');
+            
+            if (currentRound < totalRounds - 1) {
+                result.innerHTML = `
+                    <div class="result round-complete">
+                        <span class="celebration-emoji">🎉</span>
+                        ¡Ronda ${currentRound + 1} completada!
+                        <span class="celebration-emoji">🎉</span>
+                        <br>
+                        +${roundBonus} puntos bonus
+                        <br>
+                        <small>¡Preparándote para la siguiente ronda!</small>
+                    </div>
+                `;
+            } else {
+                showGameComplete();
+                return;
+            }
+            
+            updateButtons();
+        }
+
+        // Función para mostrar el juego completo
+        function showGameComplete() {
+            const result = document.getElementById('game-result');
+            let message = '';
+            let emojis = '';
+            
+            if (score >= 140) {
+                message = `¡PERFECTO! Has dominado el turco con ${score} puntos`;
+                emojis = '🏆🎖️👑';
+            } else if (score >= 100) {
+                message = `¡EXCELENTE! Completado con ${score} puntos`;
+                emojis = '🎉🎊⭐';
+            } else {
+                message = `¡BUEN TRABAJO! Has logrado ${score} puntos`;
+                emojis = '👏🎯💪';
+            }
+            
+            result.innerHTML = `
+                <div class="result game-complete">
+                    <div style="margin-bottom: 15px;">${emojis}</div>
+                    ${message}
+                    <div style="margin-top: 15px;">${emojis}</div>
+                    <br>
+                    <small>¡Sigue practicando para mejorar tu turco!</small>
+                </div>
+            `;
+            
+            // Progreso completo
+            document.getElementById('progress-fill').style.width = '100%';
+            updateButtons();
+        }
+
+        // Función para pasar a la siguiente ronda
+        function nextRound() {
+            currentRound++;
+            initRound();
+        }
+
+        // Función para reiniciar el juego
+        function resetGame() {
+            currentRound = 0;
+            score = 0;
+            correctMatches = 0;
+            totalAttempts = 0;
+            roundCompleted = false;
+            
+            document.getElementById('game-result').innerHTML = '';
+            document.getElementById('turkish-column').innerHTML = '<div class="column-header">🇹🇷 Türkçe</div>';
+            document.getElementById('spanish-column').innerHTML = '<div class="column-header">🇪🇸 Español</div>';
+            document.getElementById('progress-fill').style.width = '0%';
+            document.getElementById('stats').style.display = 'none';
+            
+            updateUI();
+            updateButtons();
+        }
+
+        // Función para actualizar botones
+        function updateButtons() {
+            const startBtn = document.getElementById('start-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            
+            if (currentRound === 0 && !roundCompleted && score === 0) {
+                // Estado inicial
+                startBtn.style.display = 'inline-block';
+                nextBtn.style.display = 'none';
+                resetBtn.style.display = 'none';
+            } else if (roundCompleted && currentRound < totalRounds - 1) {
+                // Ronda completada, no es la última
+                startBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                resetBtn.style.display = 'inline-block';
+            } else if (currentRound >= totalRounds - 1 && roundCompleted) {
+                // Juego completado
+                startBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                resetBtn.style.display = 'inline-block';
+            } else {
+                // En medio de una ronda
+                startBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                resetBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Inicializar al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            updateButtons();
+        });
+        function goBack() {
+    window.location.href = 'index.html';
+}
+    </script>
+
+
+
+</body>
+</html>

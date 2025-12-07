@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoria de Letras Turcas - Aprende Turco</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/actividades/alfabeto/actividad-alfabeto-memoria.css">
+</head>
+<body>
+    <main class="main-content">
+        <div class="memory-game-container">
+            <!-- Header del juego -->
+            <div class="game-header">
+                <h1 class="game-title">🧠 Memoria de Letras Turcas</h1>
+                <p class="game-subtitle">Encuentra pares de letras y sus pronunciaciones</p>
+            </div>
+
+            <!-- Panel de estadísticas -->
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Nivel</div>
+                        <div class="stat-value" id="current-level">1</div>
+                    </div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Puntos</div>
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Racha</div>
+                        <div class="stat-value" id="streak">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Tiempo</div>
+                        <div class="stat-value" id="timer">0:00</div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-icon">❤️</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Vidas</div>
+                        <div class="stat-value" id="lives">3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="level-progress">
+                <div class="progress-info">
+                    <span>Nivel <span id="level-display">1</span> de 10</span>
+                    <span id="pairs-found">0/6 pares</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Tablero de juego -->
+            <div class="game-board" id="game-board">
+                <!-- Las cartas se generarán dinámicamente -->
+            </div>
+
+            <!-- Mensajes de feedback -->
+            <div class="feedback-message" id="feedback-message"></div>
+
+            <!-- Controles -->
+            <div class="game-controls">
+                <button class="control-btn reset-btn" onclick="memoryGame.resetLevel()">
+                    🔄 Reintentar Nivel
+                </button>
+                <button class="control-btn hint-btn" onclick="memoryGame.useHint()" id="hint-btn">
+                    💡 Pista (3)
+                </button>
+                <button class="control-btn next-btn" id="next-level-btn" style="display: none;" onclick="memoryGame.nextLevel()">
+                    ➡️ Siguiente Nivel
+                </button>
+            </div>
+
+            <!-- Modal de fin de nivel -->
+            <div class="modal-overlay" id="level-complete-modal">
+                <div class="modal-content-game">
+                    <div class="modal-header-game">
+                        <h2 id="modal-title">¡Nivel Completado! 🎉</h2>
+                    </div>
+                    <div class="modal-body">
+                        <div class="stars-container" id="stars-container">
+                            <div class="star">⭐</div>
+                            <div class="star">⭐</div>
+                            <div class="star">⭐</div>
+                        </div>
+                        <div class="modal-stats">
+                            <p>Puntos ganados: <strong id="level-points">0</strong></p>
+                            <p>Tiempo: <strong id="level-time">0:00</strong></p>
+                            <p>Bonus de tiempo: <strong id="time-bonus">0</strong></p>
+                            <p>Bonus de racha: <strong id="streak-bonus">0</strong></p>
+                        </div>
+                        <button class="modal-btn" onclick="memoryGame.closeModal()">
+                            Continuar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de fin de juego -->
+            <div class="modal-overlay" id="game-over-modal">
+                <div class="modal-content-game game-over">
+                    <div class="modal-header-game">
+                        <h2>¡Juego Terminado! 💔</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p class="game-over-text">Te quedaste sin vidas</p>
+                        <div class="modal-stats">
+                            <p>Nivel alcanzado: <strong id="final-level">1</strong></p>
+                            <p>Puntuación total: <strong id="final-score">0</strong></p>
+                            <p>Racha máxima: <strong id="max-streak">0</strong></p>
+                        </div>
+                        <button class="modal-btn" onclick="memoryGame.restartGame()">
+                            Jugar de Nuevo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de victoria -->
+            <div class="modal-overlay" id="victory-modal">
+                <div class="modal-content-game victory">
+                    <div class="modal-header-game">
+                        <h2>¡VICTORIA TOTAL! 🏆</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p class="victory-text">¡Has completado los 10 niveles!</p>
+                        <div class="trophy-animation">🏆</div>
+                        <div class="modal-stats">
+                            <p>Puntuación final: <strong id="victory-score">0</strong></p>
+                            <p>Tiempo total: <strong id="total-time">0:00</strong></p>
+                            <p>Racha máxima: <strong id="victory-streak">0</strong></p>
+                        </div>
+                        <div class="rating-container">
+                            <p>Tu calificación:</p>
+                            <div class="final-rating" id="final-rating">⭐⭐⭐</div>
+                        </div>
+                        <button class="modal-btn" onclick="memoryGame.restartGame()">
+                            Jugar de Nuevo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="buttons">
+        <a href="actividades.html">
+        <button id="backBtn">Volver a Actividades</button>
+        </a>
+            </div>
+    </main>
+
+    <script src="js/alfabeto/alfabeto-memoria.js"></script>
+
+</body>
+</html>

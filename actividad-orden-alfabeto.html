@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2346626852944978"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego: Forma la Palabra Turca</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/actividades/alfabeto/orden-alfabeto.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Forma la Palabra Turca</h1>
+            <p id="roundName">Ronda 1</p>
+            <div class="score-time">
+                <div>Puntos: <span id="score">0</span></div>
+            </div>
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="hint-container">
+                <p>Forma la palabra para:</p>
+                <h2 id="translation">Hola</h2>
+                <button id="hintBtn">Mostrar pista (-20 pts)</button>
+                <p id="hintText" class="hint-text"></p>
+            </div>
+
+            <div class="answer-container" ondragover="allowDrop(event)" ondrop="dropAnswer(event)">
+                <p>Tu palabra:</p>
+                <div id="answer" class="drop-zone"></div>
+            </div>
+
+            <div class="letters-container" ondragover="allowDrop(event)" ondrop="dropLetter(event)">
+                <p>Letras disponibles:</p>
+                <div id="letters" class="letters"></div>
+            </div>
+
+            <div class="buttons">
+                <button id="checkBtn">Verificar</button>
+                <button id="nextBtn" style="display:none;">Siguiente Ronda</button>
+                <button id="backBtn">Volver a Actividades</button>
+            </div>
+
+            <p id="result"></p>
+        </main>
+    </div>
+
+    <script src="js/alfabeto/orden-alfabeto.js"></script>
+</body>
+</html>

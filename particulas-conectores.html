@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Aprende Turco - Partículas y Conectores</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<style>
+    
+        /* Secciones */
+        .topic-section {
+            background: white;
+            margin: 3rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e1e8ed;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .topic-section h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .topic-section h3 {
+            font-size: 1.6rem;
+            color: #34495e;
+            margin: 2rem 0 1rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Grid de conectores */
+        .connectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .connector-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .connector-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .connector-turkish {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .connector-spanish {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .connector-example {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Categorías */
+        .category-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .category-section h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .usage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .usage-item {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid #9b59b6;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .usage-item strong {
+            color: #9b59b6;
+            font-size: 1.1rem;
+        }
+
+        /* Fun fact box */
+        .fun-fact {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 5px solid #f39c12;
+        }
+
+        .fun-fact h4 {
+            color: #d35400;
+            margin-bottom: 1rem;
+        }
+
+        .fun-fact p {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Actividades */
+        .activity {
+            background: #f7f9fc;
+            border: 2px solid #4a90e2;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .activity-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Difficulty Selection */
+        .difficulty-screen {
+            text-align: center;
+        }
+
+        .difficulty-screen h3 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .difficulty-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .difficulty-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .difficulty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .difficulty-card.selected {
+            border-color: #3498db;
+            background: #ebf5fb;
+        }
+
+        .difficulty-card.easy { border-left: 5px solid #27ae60; }
+        .difficulty-card.medium { border-left: 5px solid #f39c12; }
+        .difficulty-card.hard { border-left: 5px solid #e74c3c; }
+
+        .difficulty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .difficulty-desc {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-stats {
+            font-size: 0.9rem;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        .start-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .start-btn:hover:not(:disabled) {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .start-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        /* Game Screen */
+        .game-screen {
+            display: none;
+        }
+
+        .game-header {
+            margin-bottom: 2rem;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .difficulty-badge.easy { background: #27ae60; color: white; }
+        .difficulty-badge.medium { background: #f39c12; color: white; }
+        .difficulty-badge.hard { background: #e74c3c; color: white; }
+
+        .progress-bar-container {
+            margin: 1rem 0;
+        }
+
+        .progress-label {
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-number {
+            color: #3498db;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #bdc3c7;
+            padding: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #3498db;
+            background: #ebf5fb;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #d5f4e6;
+            border-color: #27ae60;
+            color: #1e7e34;
+        }
+
+        .option-btn.incorrect {
+            background: #fadbd8;
+            border-color: #e74c3c;
+            color: #a93226;
+        }
+
+        #feedback-container {
+            margin: 1.5rem 0;
+        }
+
+        .feedback {
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            background: #d5f4e6;
+            color: #1e7e34;
+            border: 2px solid #27ae60;
+        }
+
+        .feedback.incorrect {
+            background: #fadbd8;
+            color: #a93226;
+            border: 2px solid #e74c3c;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .results-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-title {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 1.5rem 0;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .result-stat {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .performance-message {
+            background: #ebf5fb;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            color: #2c3e50;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+                justify-content: center;
+            }
+            
+            .container {
+                padding: 8rem 1rem 1rem;
+            }
+            
+            .topic-section {
+                padding: 2rem 1rem;
+                margin: 2rem 0;
+            }
+            
+            .connectors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .difficulty-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-panel, .results-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+<header>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">
+                <img src="img/lunalogo.png" alt="Luna Logo" class="nav-logo" onerror="this.style.display='none'"> 
+                Aprende Turco
+            </h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Página Principal</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main>
+        <section id="conectores" class="topic-section">
+            <h2>🔗 Partículas y Conectores Comunes</h2>
+
+            <h3>Conectores Principales</h3>
+            <div class="connectors-grid">
+                <div class="connector-card">
+                    <div class="connector-turkish">ve</div>
+                    <div class="connector-spanish">y</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Türkçe <strong>ve</strong> İngilizce<br>
+                        (Turco <strong>y</strong> inglés)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">ama</div>
+                    <div class="connector-spanish">pero</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Yorgunum <strong>ama</strong> mutluyum<br>
+                        (Estoy cansado <strong>pero</strong> feliz)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">çünkü</div>
+                    <div class="connector-spanish">porque</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Evdeyim <strong>çünkü</strong> hastayım<br>
+                        (Estoy en casa <strong>porque</strong> estoy enfermo)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">veya / ya da</div>
+                    <div class="connector-spanish">o</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Çay <strong>veya</strong> kahve?<br>
+                        (¿Té <strong>o</strong> café?)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">fakat</div>
+                    <div class="connector-spanish">pero (formal)</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Çalıştım <strong>fakat</strong> kazanamadım<br>
+                        (Estudié <strong>pero</strong> no aprobé)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">ki</div>
+                    <div class="connector-spanish">que</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Öyle güzel <strong>ki</strong>...<br>
+                        (Tan hermoso <strong>que</strong>...)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">eğer</div>
+                    <div class="connector-spanish">si (condicional)</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        <strong>Eğer</strong> gelirsen mutlu olurum<br>
+                        (<strong>Si</strong> vienes seré feliz)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">ancak</div>
+                    <div class="connector-spanish">sin embargo</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Denedim, <strong>ancak</strong> olmadı<br>
+                        (Lo intenté, <strong>sin embargo</strong> no funcionó)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">hem... hem...</div>
+                    <div class="connector-spanish">tanto... como...</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        <strong>Hem</strong> akıllı <strong>hem</strong> çalışkan<br>
+                        (<strong>Tanto</strong> inteligente <strong>como</strong> trabajador)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">ne... ne...</div>
+                    <div class="connector-spanish">ni... ni...</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        <strong>Ne</strong> çay <strong>ne</strong> kahve<br>
+                        (<strong>Ni</strong> té <strong>ni</strong> café)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">yani</div>
+                    <div class="connector-spanish">es decir, o sea</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Meşgulum, <strong>yani</strong> gelemem<br>
+                        (Estoy ocupado, <strong>es decir</strong> no puedo ir)
+                    </div>
+                </div>
+
+                <div class="connector-card">
+                    <div class="connector-turkish">hatta</div>
+                    <div class="connector-spanish">incluso, hasta</div>
+                    <div class="connector-example">
+                        <strong>Ejemplo:</strong><br>
+                        Herkes geldi, <strong>hatta</strong> patron<br>
+                        (Todos vinieron, <strong>incluso</strong> el jefe)
+                    </div>
+                </div>
+            </div>
+
+            <div class="fun-fact">
+                <h4>💡 Datos Interesantes</h4>
+                <p><strong>• "ve"</strong> es uno de los conectores más usados, similar al español. Se pronuncia como "ve" (como en "venir").</p>
+                <p><strong>• "ama"</strong> vs <strong>"fakat"</strong>: Ambos significan "pero", pero "fakat" es más formal y literario.</p>
+                <p><strong>• "veya" vs "ya da"</strong>: Son sinónimos perfectos. "Ya da" es más coloquial.</p>
+                <p><strong>• "çünkü"</strong> siempre introduce la razón o causa. Se coloca entre las dos oraciones.</p>
+                <p><strong>• "ki"</strong> tiene múltiples usos: consecutivo (tan... que), complemento y énfasis.</p>
+            </div>
+
+            <h3>Categorías de Conectores</h3>
+
+            <div class="category-section">
+                <h4>🔵 Conectores de Adición</h4>
+                <div class="usage-list">
+                    <div class="usage-item">
+                        <strong>ve</strong> - y<br>
+                        Ejemplo: Ali <strong>ve</strong> Ayşe → Ali <strong>y</strong> Ayşe
+                    </div>
+                    <div class="usage-item">
+                        <strong>hem... hem...</strong> - tanto... como...<br>
+                        Ejemplo: <strong>Hem</strong> okur <strong>hem</strong> yazar → <strong>Tanto</strong> lee <strong>como</strong> escribe
+                    </div>
+                    <div class="usage-item">
+                        <strong>de / da</strong> - también<br>
+                        Ejemplo: Ben <strong>de</strong> gelmek istiyorum → Yo <strong>también</strong> quiero ir
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h4>🟠 Conectores de Contraste</h4>
+                <div class="usage-list">
+                    <div class="usage-item">
+                        <strong>ama</strong> - pero<br>
+                        Ejemplo: Zengin <strong>ama</strong> mutsuz → Rico <strong>pero</strong> infeliz
+                    </div>
+                    <div class="usage-item">
+                        <strong>fakat</strong> - pero (formal)<br>
+                        Ejemplo: Çalıştım <strong>fakat</strong> başaramadım → Trabajé <strong>pero</strong> no tuve éxito
+                    </div>
+                    <div class="usage-item">
+                        <strong>ancak</strong> - sin embargo<br>
+                        Ejemplo: Kolay görünüyor, <strong>ancak</strong> zor → Parece fácil, <strong>sin embargo</strong> es difícil
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h4>🟢 Conectores de Causa</h4>
+                <div class="usage-list">
+                    <div class="usage-item">
+                        <strong>çünkü</strong> - porque<br>
+                        Ejemplo: Mutluyum <strong>çünkü</strong> başardım → Estoy feliz <strong>porque</strong> tuve éxito
+                    </div>
+                    <div class="usage-item">
+                        <strong>bu yüzden</strong> - por eso<br>
+                        Ejemplo: Hastaydım, <strong>bu yüzden</strong> gelemedim → Estaba enfermo, <strong>por eso</strong> no pude venir
+                    </div>
+                    <div class="usage-item">
+                        <strong>bunun için</strong> - por esto<br>
+                        Ejemplo: <strong>Bunun için</strong> çok çalışmalısın → <strong>Por esto</strong> debes trabajar mucho
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h4>🟣 Conectores de Alternativa</h4>
+                <div class="usage-list">
+                    <div class="usage-item">
+                        <strong>veya</strong> - o<br>
+                        Ejemplo: Bugün <strong>veya</strong> yarın → Hoy <strong>o</strong> mañana
+                    </div>
+                    <div class="usage-item">
+                        <strong>ya da</strong> - o (informal)<br>
+                        Ejemplo: Çay <strong>ya da</strong> kahve → Té <strong>o</strong> café
+                    </div>
+                    <div class="usage-item">
+                        <strong>yahut</strong> - o (formal/literario)<br>
+                        Ejemplo: Kabul <strong>yahut</strong> red → Aceptación <strong>o</strong> rechazo
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h4>🔴 Conectores de Condición</h4>
+                <div class="usage-list">
+                    <div class="usage-item">
+                        <strong>eğer</strong> - si<br>
+                        Ejemplo: <strong>Eğer</strong> çalışırsan başarırsın → <strong>Si</strong> trabajas tendrás éxito
+                    </div>
+                    <div class="usage-item">
+                        <strong>şayet</strong> - si acaso (formal)<br>
+                        Ejemplo: <strong>Şayet</strong> gelirse mutlu olur → <strong>Si acaso</strong> viene será feliz
+                    </div>
+                </div>
+            
+
+            <h3>🎯 Actividad Interactiva: Quiz de Conectores</h3>
+
+
+                <div class="activity-header">
+                    <h1 class="activity-title">🔗 Conectores en Turco 🔗</h1>
+                    <p class="activity-subtitle">¡Practica los conectores más comunes!</p>
+                </div>
+
+                <!-- Difficulty Selection Screen -->
+                <div class="difficulty-screen" id="difficulty-screen">
+                    <h3>Selecciona tu nivel de dificultad:</h3>
+                    <div class="difficulty-cards">
+                        <div class="difficulty-card easy" onclick="selectDifficulty('easy')">
+                            <div class="difficulty-icon">🟢</div>
+                            <div class="difficulty-name">Fácil</div>
+                            <div class="difficulty-desc">Conectores básicos</div>
+                            <div class="difficulty-stats">
+                                📝 5 preguntas<br>
+                                ⭐ +10 puntos por respuesta
+                            </div>
+                        </div>
+                        <div class="difficulty-card medium" onclick="selectDifficulty('medium')">
+                            <div class="difficulty-icon">🟡</div>
+                            <div class="difficulty-name">Medio</div>
+                            <div class="difficulty-desc">Conectores intermedios</div>
+                            <div class="difficulty-stats">
+                                📝 5 preguntas<br>
+                                ⭐ +20 puntos por respuesta
+                            </div>
+                        </div>
+                        <div class="difficulty-card hard" onclick="selectDifficulty('hard')">
+                            <div class="difficulty-icon">🔴</div>
+                            <div class="difficulty-name">Difícil</div>
+                            <div class="difficulty-desc">Conectores avanzados</div>
+                            <div class="difficulty-stats">
+                                📝 5 preguntas<br>
+                                ⭐ +30 puntos por respuesta
+                            </div>
+                        </div>
+                    </div>
+                    <button class="start-btn" id="start-btn" onclick="startGame()" disabled>
+                        Comenzar Quiz ▶️
+                    </button>
+                </div>
+
+                <!-- Game Screen -->
+                <div class="game-screen" id="game-screen">
+                    <div class="game-header">
+                        <div class="difficulty-badge" id="current-difficulty"></div>
+                        <div class="progress-bar-container">
+                            <div class="progress-label" id="progress-label">Pregunta 1 de 5</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-panel">
+                        <div class="stat-card">
+                            <div class="stat-label">Puntos</div>
+                            <div class="stat-value" id="score-display">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Racha</div>
+                            <div class="stat-value" id="streak-display">0🔥</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Correctas</div>
+                            <div class="stat-value" id="correct-display">0/5</div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-number" id="question-number">Pregunta 1</div>
+                        <div class="question-text" id="question-text"></div>
+                    </div>
+
+                    <div class="options-container" id="options-container"></div>
+
+                    <div id="feedback-container"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none;">
+                            Siguiente Pregunta ➡️
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetGame()">
+                            Reiniciar 🔄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Screen -->
+                <div class="results-screen" id="results-screen">
+                    <div class="results-icon" id="results-icon"></div>
+                    <h2 class="results-title">¡Quiz Completado!</h2>
+                    <div class="results-score" id="final-score"></div>
+                    
+                    <div class="results-stats">
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="final-correct"></div>
+                            <div class="result-stat-label">Respuestas Correctas</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="final-accuracy"></div>
+                            <div class="result-stat-label">Precisión</div>
+                        </div>
+                        <div class="result-stat">
+                            <div class="result-stat-value" id="final-streak"></div>
+                            <div class="result-stat-label">Mejor Racha</div>
+                        </div>
+                    </div>
+
+                    <div class="performance-message" id="performance-message"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="resetGame()">
+                            Jugar de Nuevo 🎮
+                        </button>
+                    </div>
+                </div>
+            </div>
+        
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; Aprende Turco - Plataforma de aprendizaje interactivo</p>
+        <p>Diseñado para el aprendizaje autodidacta | Hecho por Juan Manuel Córdoba</p>
+    </div>
+</footer>
+<script src="js/particulas-conductores/particulas-actividad.js"></script>
+</body>
+</html>

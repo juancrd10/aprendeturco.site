@@ -1,0 +1,230 @@
+/* Estilos para modales */
+.round-complete-overlay,
+.certificate-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.round-complete-overlay.show,
+.certificate-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.round-complete-modal,
+.certificate-modal {
+    background: white;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 90%;
+    max-height: 80vh;
+    overflow: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transform: scale(0.7) translateY(-50px);
+    transition: transform 0.3s ease;
+}
+
+.round-complete-overlay.show .round-complete-modal,
+.certificate-overlay.show .certificate-modal {
+    transform: scale(1) translateY(0);
+}
+
+.modal-header,
+.certificate-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+}
+
+.modal-header h3,
+.certificate-header h2 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.modal-body,
+.certificate-body {
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.modal-body p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.accuracy-display {
+    margin: 25px 0;
+}
+
+.accuracy-circle {
+    display: inline-block;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(46, 204, 113, 0.3);
+}
+
+.accuracy-number {
+    font-size: 2em;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.accuracy-label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.modal-footer,
+.certificate-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #ecf0f1;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #7f8c8d 0%, #6c7b7d 100%);
+    transform: translateY(-2px);
+}
+
+/* Estilos para el certificado */
+.certificate-content {
+    text-align: center;
+}
+
+.certificate-content h3 {
+    color: #2c3e50;
+    font-size: 1.5em;
+    margin-bottom: 25px;
+}
+
+.certificate-stats {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-weight: bold;
+    color: #7f8c8d;
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.grade-excelente {
+    color: #27ae60;
+}
+
+.grade-muy-bien {
+    color: #2ecc71;
+}
+
+.grade-bien {
+    color: #f39c12;
+}
+
+.grade-necesita-practica {
+    color: #e74c3c;
+}
+
+.certificate-message {
+    font-style: italic;
+    color: #7f8c8d;
+    margin-top: 20px;
+}
+
+/* Animación para dispositivos móviles */
+@media (max-width: 480px) {
+    .round-complete-modal,
+    .certificate-modal {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .modal-header,
+    .certificate-header {
+        padding: 15px;
+    }
+    
+    .modal-body,
+    .certificate-body {
+        padding: 20px 15px;
+    }
+    
+    .accuracy-circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .accuracy-number {
+        font-size: 1.6em;
+    }
+}
